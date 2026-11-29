@@ -203,13 +203,6 @@
     "text": "Demographics Morning Consult collects for every respondent: age, gender, education, ethnicity/race, party ID, citizenship, registered voter status, state, ZIP code, parental status, marital status, income, employment status, vote history, home ownership, urbanicity. Optional: stock market investment, health status, insurance type, vehicle ownership, union status, sexual orientation, religion, military household, blue or white collar, political segmentation."
   },
   {
-    "objectID": "survey/questionnaire.html",
-    "href": "survey/questionnaire.html",
-    "title": "Survey Questionnaire",
-    "section": "",
-    "text": "National Survey - Vanderbilt. N size: 2,000 Registered Voters. Blocks: open demographics (demEmploy, demEduFull), introduction (VAN1), national security (VAN2-VAN8), economy (VAN9-VAN17), education (VAN18-VAN24), politics (VAN25-VAN32). Random splits SPLIT1-SPLIT12."
-  },
-  {
     "objectID": "lectures/20_election_debrief/index.html",
     "href": "lectures/20_election_debrief/index.html",
     "title": "The Election Is Over: How Did We Do?",
