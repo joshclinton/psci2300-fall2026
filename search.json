@@ -193,7 +193,7 @@
     "href": "survey/index.html",
     "title": "Our Class Survey",
     "section": "",
-    "text": "Our class survey with Morning Consult: an online survey of about 2,000 American adults fielded over Thanksgiving. Timeline: Nov 16 groups develop survey questions; Nov 18 finalize proposals; Nov 30 multiple regression with our survey data; Dec 7 group presentations; Dec 9 memo due. Who is Morning Consult. Demographics sheet. Prompting guide for writing a survey question. Survey project worksheet: research question, hypothesis, dependent and independent variables, analysis plan, group experiment, resampling."
+    "text": "Our class survey with Morning Consult: an online survey of about 2,000 American adults fielded over Thanksgiving. Timeline: Nov 16 groups develop survey questions; Nov 18 finalize proposals; Nov 30 multiple regression with our survey data; Dec 7 group presentations; Dec 9 memo due. Who is Morning Consult. Demographics sheet. Survey questionnaire. Prompting guide for writing a survey question. Survey project worksheet: research question, hypothesis, dependent and independent variables, analysis plan, group experiment, resampling."
   },
   {
     "objectID": "survey/demographics.html",
@@ -201,6 +201,13 @@
     "title": "Survey Demographics",
     "section": "",
     "text": "Demographics Morning Consult collects for every respondent: age, gender, education, ethnicity/race, party ID, citizenship, registered voter status, state, ZIP code, parental status, marital status, income, employment status, vote history, home ownership, urbanicity. Optional: stock market investment, health status, insurance type, vehicle ownership, union status, sexual orientation, religion, military household, blue or white collar, political segmentation."
+  },
+  {
+    "objectID": "survey/questionnaire.html",
+    "href": "survey/questionnaire.html",
+    "title": "Survey Questionnaire",
+    "section": "",
+    "text": "National Survey - Vanderbilt. N size: 2,000 Registered Voters. Blocks: open demographics (demEmploy, demEduFull), introduction (VAN1), national security (VAN2-VAN8), economy (VAN9-VAN17), education (VAN18-VAN24), politics (VAN25-VAN32). Random splits SPLIT1-SPLIT12."
   },
   {
     "objectID": "lectures/20_election_debrief/index.html",
