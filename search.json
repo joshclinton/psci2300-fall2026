@@ -193,7 +193,7 @@
     "href": "survey/index.html",
     "title": "Our Class Survey",
     "section": "",
-    "text": "Our class survey with Morning Consult: an online survey of about 2,000 American adults fielded over Thanksgiving. Timeline: Nov 16 groups develop survey questions; Nov 18 finalize proposals; Nov 30 multiple regression with our survey data; Dec 7 group presentations; Dec 9 memo due. Who is Morning Consult. Demographics sheet. Survey questionnaire. Prompting guide for writing a survey question. Survey project worksheet: research question, hypothesis, dependent and independent variables, analysis plan, group experiment, resampling."
+    "text": "Our class survey with Morning Consult: an online survey of about 2,000 American adults fielded over Thanksgiving. Timeline: Nov 16 groups develop survey questions; Nov 18 finalize proposals; Nov 30 multiple regression with our survey data; Dec 7 group presentations; Dec 9 memo due. Survey questionnaire and data: survey.csv, survey_codes.csv, survey_codebook.csv. Who is Morning Consult. Demographics sheet. Prompting guide for writing a survey question. Survey project worksheet: research question, hypothesis, dependent and independent variables, analysis plan, group experiment, resampling."
   },
   {
     "objectID": "survey/demographics.html",
