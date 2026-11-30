@@ -29,11 +29,6 @@ dat = read.csv("pandemic.csv")
 
 glimpse(dat)
 
-# Summary statistics about the respondents.
-dat |>
-  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
-  summarise_all(mean,na.rm=TRUE)
-
 
 # ---- 3. Average thermometer scores by group ---------------------------------
 

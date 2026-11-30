@@ -1745,13 +1745,6 @@ are significantly overweight</td>
 </tr>
 </tbody>
 </table>
-<p>First, some basic summary statistics about the respondents to our
-survey to establish that the raw, unweighted data roughly reflects
-reality. To do this let’s use the <code>summarize_all</code>
-function.</p>
-<pre class="r"><code>dat |&gt;
-  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |&gt;
-  summarise_all(mean,na.rm=TRUE)</code></pre>
 <p>Now let’s consider the average thermometer scores associated with
 each group for self-identified Democrats and Republicans.</p>
 <pre class="r"><code>dat |&gt;

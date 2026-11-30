@@ -99,14 +99,6 @@ glimpse(dat)
 | `FT_Vax`, `FT_Unvax` | Feeling thermometer (0 to 100) toward people who are vaccinated against COVID-19; people who will not accept the COVID-19 vaccine |
 | `FT_IncTaxCheat`, `FT_HandicapParkers`, `FT_Smokers`, `FT_SigOverweight` | Feeling thermometer (0 to 100) toward people who cheat on their income taxes; park in handicapped spots to save time; smoke cigarettes; are significantly overweight |
 
-First, some basic summary statistics about the respondents to our survey to establish that the raw, unweighted data roughly reflects reality.  To do this let's use the `summarize_all` function.
-
-```{r}
-dat |>
-  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
-  summarise_all(mean,na.rm=TRUE)
-```
-
 Now let's consider the average thermometer scores associated with each group for self-identified Democrats and Republicans.  
 
 ```{r}
