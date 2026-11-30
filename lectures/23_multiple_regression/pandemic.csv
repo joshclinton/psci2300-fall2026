@@ -1,4 +1,4 @@
-"QPID","Party","Qvaxpersonal","c_Masking","Qtestedpositive","KnowCovidDeath","Qhealthcondition","Qfearneedles","age","d_GenderMale","Race_White","Race_Black","Qhispanic","Qkids","Qbornagain","SomeCollege","College","GradDegree","FT_Dem","FT_Rep","FT_Whites","FT_Blacks","FT_AsAms","FT_Latinos","FT_Unmask","FT_Mask","FT_Vax","FT_Unvax","FT_IncTaxCheat","FT_HandicapParkers","FT_Smokers","FT_SigOverweight"
+"QPID","Party","VaxStatus","WearMask","TestPositive","CovidDeath","HealthCond","Qfearneedles","Age","Male","White","Black","Hispanic","Kids","BornAgain","SomeCollege","College","GradDegree","FT_Dem","FT_Rep","FT_Whites","FT_Blacks","FT_AsAms","FT_Latinos","FT_Unmask","FT_Mask","FT_Vax","FT_Unvax","FT_IncTaxCheat","FT_HandicapParkers","FT_Smokers","FT_SigOverweight"
 3,"Independent",1,1,0,0,1,0,28,1,1,0,0,0,0,0,1,0,50,30,100,100,100,100,30,50,50,25,50,12,40,51
 1,"Democrat",1,1,0,0,0,0,42,0,1,0,0,1,0,0,1,0,80,17,80,92,100,100,0,100,100,0,9,0,18,NA
 3,"Independent",0,0,1,0,0,0,23,0,1,1,0,0,1,0,1,0,90,100,100,100,100,100,100,100,100,100,90,90,8,100

@@ -23,7 +23,7 @@ library(tidyverse)
 
 # Each row is one survey respondent.
 # QPID: 1 = Democrat, 2 = Republican, 3 = Independent. Party: the same answer
-# as text. Qvaxpersonal: 1 = vaccinated, 0 = not vaccinated.
+# as text. VaxStatus: 1 = vaccinated, 0 = not vaccinated.
 # The FT_ variables are feeling thermometers from 0 to 100.
 dat = read.csv("pandemic.csv")
 
@@ -31,19 +31,7 @@ glimpse(dat)
 
 # Summary statistics about the respondents.
 dat |>
-  rename(Vax = Qvaxpersonal,
-         WearMask = c_Masking,
-         CovidDeath = KnowCovidDeath,
-         TestPositive = Qtestedpositive,
-         Age = age,
-         Male = d_GenderMale,
-         White = Race_White,
-         Black = Race_Black,
-         Hispanic = Qhispanic,
-         Kids = Qkids,
-         HealthCond = Qhealthcondition,
-         BornAgain = Qbornagain) |>
-  select(Vax,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
+  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
   summarise_all(mean,na.rm=TRUE)
 
 
@@ -57,8 +45,8 @@ dat |>
 
 # By personal vaccination status.
 dat |>
-  drop_na(Qvaxpersonal) |>
-  group_by(Qvaxpersonal) |>
+  drop_na(VaxStatus) |>
+  group_by(VaxStatus) |>
   select(starts_with("FT_")) |>
   summarize_all(mean,na.rm=TRUE)
 
@@ -66,13 +54,13 @@ dat |>
 dat |>
   drop_na(Party) |>
   group_by(Party) |>
-  summarize(PctVaccinated = mean(Qvaxpersonal,na.rm=TRUE))
+  summarize(PctVaccinated = mean(VaxStatus,na.rm=TRUE))
 
 
 # ---- 4. Multiple regression: partisanship and vaccination status ------------
 
 # QPID is categorical (1, 2, 3), but this treats it as a number.
-lm(FT_Vax ~ QPID + Qvaxpersonal,
+lm(FT_Vax ~ QPID + VaxStatus,
    data = dat)
 
 # What values does QPID take?
@@ -87,14 +75,14 @@ dat = dat |>
 dat |>
   count(QPID,Party,Democrat,Republican)
 
-lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal,
+lm(FT_Vax ~ Democrat + Republican + VaxStatus,
    data = dat)
 
 
 # ---- 5. Adding other factors -------------------------------------------------
 
 # Feelings toward the vaccinated.
-reg.ftvax = lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+reg.ftvax = lm(FT_Vax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftvax
@@ -102,7 +90,7 @@ reg.ftvax
 summary(reg.ftvax)
 
 # Feelings toward the unvaccinated.
-reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftunvax
@@ -117,19 +105,19 @@ reg.ftunvax
 # and the unvaccinated.
 
 # Demographics.
-reg.Demographics = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree,
+reg.Demographics = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree,
           data=dat)
 
 reg.Demographics
 
 # Demographics plus vaccination status and personal experiences with the pandemic.
-reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking,
+reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask,
           data=dat)
 
 reg.DemographicsHeath
 
 # Plus partisanship and "born again" status.
-reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking + Qbornagain + Democrat + Republican,
+reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask + BornAgain + Democrat + Republican,
           data=dat)
 
 reg.DemographicsHeathPID

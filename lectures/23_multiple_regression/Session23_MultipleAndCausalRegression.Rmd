@@ -77,19 +77,19 @@ glimpse(dat)
 |---|---|
 | `QPID` | "Generally speaking, do you think of yourself as a..." 1 = Democrat, 2 = Republican, 3 = Independent |
 | `Party` | The same answer as text: Democrat, Republican, or Independent |
-| `Qvaxpersonal` | "Have you personally received the COVID-19 vaccine?" 1 = Yes, 0 = No |
-| `c_Masking` | 1 = wears a mask in a grocery store every time or most of the time, 0 = some of the time or never |
-| `Qtestedpositive` | "Have you or someone in your household ever tested positive for COVID-19?" 1 = Yes, 0 = No |
-| `KnowCovidDeath` | "Did you personally know anyone who died from COVID-19?" 1 = Yes, 0 = No |
-| `Qhealthcondition` | "Do you or anyone in your household have a serious health condition such as high blood pressure, heart disease, lung disease, cancer or diabetes?" 1 = Yes, 0 = No |
+| `VaxStatus` | "Have you personally received the COVID-19 vaccine?" 1 = Yes, 0 = No |
+| `WearMask` | 1 = wears a mask in a grocery store every time or most of the time, 0 = some of the time or never |
+| `TestPositive` | "Have you or someone in your household ever tested positive for COVID-19?" 1 = Yes, 0 = No |
+| `CovidDeath` | "Did you personally know anyone who died from COVID-19?" 1 = Yes, 0 = No |
+| `HealthCond` | "Do you or anyone in your household have a serious health condition such as high blood pressure, heart disease, lung disease, cancer or diabetes?" 1 = Yes, 0 = No |
 | `Qfearneedles` | "Are you afraid of going to the doctor because they may want to draw blood, give you a shot, or otherwise poke you with a needle?" 1 = Yes, 0 = No |
-| `age` | Age in years |
-| `d_GenderMale` | 1 = male, 0 = otherwise |
-| `Race_White` | 1 = White, 0 = otherwise |
-| `Race_Black` | 1 = Black or African-American, 0 = otherwise |
-| `Qhispanic` | "Are you of Hispanic, Latino, or Spanish origin?" 1 = Yes, 0 = No |
-| `Qkids` | "Are you the parent or guardian of any child under the age of 18 living in your household?" 1 = Yes, 0 = No |
-| `Qbornagain` | "Would you describe yourself as a "born-again" or evangelical Christian?" 1 = Yes, 0 = No |
+| `Age` | Age in years |
+| `Male` | 1 = male, 0 = otherwise |
+| `White` | 1 = White, 0 = otherwise |
+| `Black` | 1 = Black or African-American, 0 = otherwise |
+| `Hispanic` | "Are you of Hispanic, Latino, or Spanish origin?" 1 = Yes, 0 = No |
+| `Kids` | "Are you the parent or guardian of any child under the age of 18 living in your household?" 1 = Yes, 0 = No |
+| `BornAgain` | "Would you describe yourself as a "born-again" or evangelical Christian?" 1 = Yes, 0 = No |
 | `SomeCollege` | 1 = some college, 0 = otherwise |
 | `College` | 1 = two-year or four-year college degree, 0 = otherwise |
 | `GradDegree` | 1 = graduate degree, 0 = otherwise. (Respondents with a high school degree or less are 0 on all three education indicators.) |
@@ -103,19 +103,7 @@ First, some basic summary statistics about the respondents to our survey to esta
 
 ```{r}
 dat |>
-  rename(Vax = Qvaxpersonal,
-         WearMask = c_Masking,
-         CovidDeath = KnowCovidDeath,
-         TestPositive = Qtestedpositive,
-         Age = age,
-         Male = d_GenderMale,
-         White = Race_White,
-         Black = Race_Black,
-         Hispanic = Qhispanic,
-         Kids = Qkids,
-         HealthCond = Qhealthcondition,
-         BornAgain = Qbornagain) |>
-  select(Vax,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
+  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
   summarise_all(mean,na.rm=TRUE)
 ```
 
@@ -139,8 +127,8 @@ How does this compare by personal vaccination status?
 
 ```{r}
 dat |>
-  drop_na(Qvaxpersonal) |>
-  group_by(Qvaxpersonal) |>
+  drop_na(VaxStatus) |>
+  group_by(VaxStatus) |>
   select(starts_with("FT_")) |>
   summarize_all(mean,na.rm=TRUE)
 ```
@@ -153,7 +141,7 @@ But aren't Democrats more likely to be vaccinated?  Put differently, is partisan
 dat |>
   drop_na(Party) |>
   group_by(Party) |>
-  summarize(PctVaccinated = mean(Qvaxpersonal,na.rm=TRUE))
+  summarize(PctVaccinated = mean(VaxStatus,na.rm=TRUE))
 ```
       
 Yes!  So how do we know whether these differences are related to differences in vaccination or partisanship?  **NOTE THAT NEITHER OF THESE IS CAUSAL!! WE ARE ONLY LOOKING AT AN ASSOCIATION**  
@@ -169,7 +157,7 @@ where:
 - $\beta_2$ is the effect of a one-unit (i.e. `1`) change in the `Vaccinated` measure _for a fixed level of `Partisanship`_.
 
 ```{r}
-lm(FT_Vax ~ QPID + Qvaxpersonal,
+lm(FT_Vax ~ QPID + VaxStatus,
    data = dat)
 ```
 So a one unit change in `QPID` is associated with a `-3.442` change in thermometer score (out of a 100 point scale).  But what does that even mean?  What is `QPID` measured using?
@@ -195,7 +183,7 @@ dat |>
 \[ Y = \alpha + \beta_1 Democrat + \beta_2 Republican + \beta_3 Vaccinated + \epsilon \]
 
 ```{r}
-lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal,
+lm(FT_Vax ~ Democrat + Republican + VaxStatus,
    data = dat)
 ```
 
@@ -208,7 +196,7 @@ To test your understanding, what do each of the following coefficients mean?
 - `(Intercept)`
 - `Democrat`
 - `Republican`
-- `Qvaxpersonal`
+- `VaxStatus`
 
 Given that, can we say something about the effect of partisanship versus personal vaccination status on which has a larger effect on expressed warmth toward those who are vaccinated?  
 
@@ -219,7 +207,7 @@ Given that, can we say something about the effect of partisanship versus persona
 But what about other factors?  Does having a personal health condition affect your feelings toward those who are unvaccinated ("Do you or anyone in your household have a serious health condition such as high blood pressure, heart disease, lung disease, cancer or diabetes?"?  Or knowing someone who has died from COVID ("Did you personally know anyone who died from COVID-19?"?
 
 ```{r}
-reg.ftvax = lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+reg.ftvax = lm(FT_Vax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftvax 
@@ -238,7 +226,7 @@ But we have lots of possible dependent and independent variables here!  So let's
 What is the association with feelings toward the unvaccinated?
 
 ```{r}
-reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftunvax
@@ -251,7 +239,7 @@ reg.ftvax
 reg.ftunvax
 ```
 
-So far we have only included binary variables from factors. But we can also include continuous variables (e.g., `age`).  The interpretation is always the same -- $\beta$ is a predicted average change in $y$ from a one-unit change in $X$, but now the meaning of "one-unit" may change.  For `age` a one-unit change is the impact of another year.  For `Qvaxpersonal` a one-unit change is the effect from going from being unvaccinated to being vaccinated!  *Always think about the units of X when interpreting $\beta$*
+So far we have only included binary variables from factors. But we can also include continuous variables (e.g., `Age`).  The interpretation is always the same -- $\beta$ is a predicted average change in $y$ from a one-unit change in $X$, but now the meaning of "one-unit" may change.  For `Age` a one-unit change is the impact of another year.  For `VaxStatus` a one-unit change is the effect from going from being unvaccinated to being vaccinated!  *Always think about the units of X when interpreting $\beta$*
 
 # Including lots of predictors/covariates!
 
@@ -262,7 +250,7 @@ Most of the time in the social sciences we have no hope of obtaining causal esti
 In particular, how much of the difference in affect being graphed above can we explain as a function of demographics, personal experiences with COVID, and partisanship?  To explore this can run a bunch of  regressions predicting the difference in thermometer scores towards the vaccinated and unvaccinated.  We nest the specifications so as to identify the relative importance of each set of potential covariates and to show how the interpretation of the relationship between covariates changes as additional confounders are accounted for.
 
 ```{r}
-reg.Demographics = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree,
+reg.Demographics = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree,
           data=dat)
 
 reg.Demographics
@@ -271,7 +259,7 @@ reg.Demographics
 The results of `reg.Demographics` reveals that education level is strongly related to differences in affect between the vaccinated and unvaccinated. Among those with graduate degrees, the difference in average affect is nearly 30 points larger on the difference relative to those with a High School degree or less (the omitted category).  Respondents who have a dependent under the age of 18 in their household see less of a difference than those without children -- perhaps reflecting the fact that not all children were eligible for a vaccine when the survey was administered.
 
 ```{r}
-reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking,
+reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask,
           data=dat)
 
 reg.DemographicsHeath
@@ -280,7 +268,7 @@ reg.DemographicsHeath
 The apparent relationship between education and affect, however, is entirely due to unmeasured differences in vaccination status and personal experiences with the pandemic. In other words, the relationship is "fake" and confounded by other characteristics. As `reg.DemographicsHeath` makes clear, once we control for these aspects there is no longer any correlation between demographics and affective differences between the vaccinated and unvaccinated.  Those who have experienced a personal loss due to COVID are more likely to feel differentially favorably towards the vaccinated relative to those who have not experienced loss (by about 4 points on the different), but the source of difference is personal vaccination status.  The average difference in affect between the vaccinated and unvaccinated is 63 points higher among those who are vaccinated relative to unvaccinated respondents.
 
 ```{r}
-reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking + Qbornagain + Democrat + Republican,
+reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask + BornAgain + Democrat + Republican,
           data=dat)
 
 reg.DemographicsHeathPID

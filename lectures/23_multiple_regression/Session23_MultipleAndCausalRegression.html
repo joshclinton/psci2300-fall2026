@@ -1641,27 +1641,27 @@ dat = read.csv(&quot;pandemic.csv&quot;)</code></pre>
 <td>The same answer as text: Democrat, Republican, or Independent</td>
 </tr>
 <tr class="odd">
-<td><code>Qvaxpersonal</code></td>
+<td><code>VaxStatus</code></td>
 <td>“Have you personally received the COVID-19 vaccine?” 1 = Yes, 0 =
 No</td>
 </tr>
 <tr class="even">
-<td><code>c_Masking</code></td>
+<td><code>WearMask</code></td>
 <td>1 = wears a mask in a grocery store every time or most of the time,
 0 = some of the time or never</td>
 </tr>
 <tr class="odd">
-<td><code>Qtestedpositive</code></td>
+<td><code>TestPositive</code></td>
 <td>“Have you or someone in your household ever tested positive for
 COVID-19?” 1 = Yes, 0 = No</td>
 </tr>
 <tr class="even">
-<td><code>KnowCovidDeath</code></td>
+<td><code>CovidDeath</code></td>
 <td>“Did you personally know anyone who died from COVID-19?” 1 = Yes, 0
 = No</td>
 </tr>
 <tr class="odd">
-<td><code>Qhealthcondition</code></td>
+<td><code>HealthCond</code></td>
 <td>“Do you or anyone in your household have a serious health condition
 such as high blood pressure, heart disease, lung disease, cancer or
 diabetes?” 1 = Yes, 0 = No</td>
@@ -1673,33 +1673,33 @@ blood, give you a shot, or otherwise poke you with a needle?” 1 = Yes, 0
 = No</td>
 </tr>
 <tr class="odd">
-<td><code>age</code></td>
+<td><code>Age</code></td>
 <td>Age in years</td>
 </tr>
 <tr class="even">
-<td><code>d_GenderMale</code></td>
+<td><code>Male</code></td>
 <td>1 = male, 0 = otherwise</td>
 </tr>
 <tr class="odd">
-<td><code>Race_White</code></td>
+<td><code>White</code></td>
 <td>1 = White, 0 = otherwise</td>
 </tr>
 <tr class="even">
-<td><code>Race_Black</code></td>
+<td><code>Black</code></td>
 <td>1 = Black or African-American, 0 = otherwise</td>
 </tr>
 <tr class="odd">
-<td><code>Qhispanic</code></td>
+<td><code>Hispanic</code></td>
 <td>“Are you of Hispanic, Latino, or Spanish origin?” 1 = Yes, 0 =
 No</td>
 </tr>
 <tr class="even">
-<td><code>Qkids</code></td>
+<td><code>Kids</code></td>
 <td>“Are you the parent or guardian of any child under the age of 18
 living in your household?” 1 = Yes, 0 = No</td>
 </tr>
 <tr class="odd">
-<td><code>Qbornagain</code></td>
+<td><code>BornAgain</code></td>
 <td>“Would you describe yourself as a”born-again” or evangelical
 Christian?” 1 = Yes, 0 = No</td>
 </tr>
@@ -1750,19 +1750,7 @@ survey to establish that the raw, unweighted data roughly reflects
 reality. To do this let’s use the <code>summarize_all</code>
 function.</p>
 <pre class="r"><code>dat |&gt;
-  rename(Vax = Qvaxpersonal,
-         WearMask = c_Masking,
-         CovidDeath = KnowCovidDeath,
-         TestPositive = Qtestedpositive,
-         Age = age,
-         Male = d_GenderMale,
-         White = Race_White,
-         Black = Race_Black,
-         Hispanic = Qhispanic,
-         Kids = Qkids,
-         HealthCond = Qhealthcondition,
-         BornAgain = Qbornagain) |&gt;
-  select(Vax,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |&gt;
+  select(VaxStatus,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |&gt;
   summarise_all(mean,na.rm=TRUE)</code></pre>
 <p>Now let’s consider the average thermometer scores associated with
 each group for self-identified Democrats and Republicans.</p>
@@ -1805,8 +1793,8 @@ toward Democrats are different from Democrats’ feelings toward the
 vaccinated?</strong><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
 <p>How does this compare by personal vaccination status?</p>
 <pre class="r"><code>dat |&gt;
-  drop_na(Qvaxpersonal) |&gt;
-  group_by(Qvaxpersonal) |&gt;
+  drop_na(VaxStatus) |&gt;
+  group_by(VaxStatus) |&gt;
   select(starts_with(&quot;FT_&quot;)) |&gt;
   summarize_all(mean,na.rm=TRUE)</code></pre>
 <p>So we also see big differences!</p>
@@ -1825,7 +1813,7 @@ and use that to say something about the world.</p>
 <pre class="r"><code>dat |&gt;
   drop_na(Party) |&gt;
   group_by(Party) |&gt;
-  summarize(PctVaccinated = mean(Qvaxpersonal,na.rm=TRUE))</code></pre>
+  summarize(PctVaccinated = mean(VaxStatus,na.rm=TRUE))</code></pre>
 <p>Yes! So how do we know whether these differences are related to
 differences in vaccination or partisanship? <strong>NOTE THAT NEITHER OF
 THESE IS CAUSAL!! WE ARE ONLY LOOKING AT AN ASSOCIATION</strong></p>
@@ -1849,7 +1837,7 @@ measure <em>for a fixed level of <code>Vaccinated</code></em>.</li>
 one-unit (i.e. <code>1</code>) change in the <code>Vaccinated</code>
 measure <em>for a fixed level of <code>Partisanship</code></em>.</li>
 </ul>
-<pre class="r"><code>lm(FT_Vax ~ QPID + Qvaxpersonal,
+<pre class="r"><code>lm(FT_Vax ~ QPID + VaxStatus,
    data = dat)</code></pre>
 <p>So a one unit change in <code>QPID</code> is associated with a
 <code>-3.442</code> change in thermometer score (out of a 100 point
@@ -1868,7 +1856,7 @@ dat |&gt;
   count(QPID,Party,Democrat,Republican)</code></pre>
 <p><span class="math display">\[ Y = \alpha + \beta_1 Democrat + \beta_2
 Republican + \beta_3 Vaccinated + \epsilon \]</span></p>
-<pre class="r"><code>lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal,
+<pre class="r"><code>lm(FT_Vax ~ Democrat + Republican + VaxStatus,
    data = dat)</code></pre>
 <p>So now the meaning of <code>Democrat</code> and
 <code>Republican</code> is relative to the omitted category
@@ -1884,7 +1872,7 @@ coefficients mean?</p>
 <li><code>(Intercept)</code></li>
 <li><code>Democrat</code></li>
 <li><code>Republican</code></li>
-<li><code>Qvaxpersonal</code></li>
+<li><code>VaxStatus</code></li>
 </ul>
 <p>Given that, can we say something about the effect of partisanship
 versus personal vaccination status on which has a larger effect on
@@ -1902,7 +1890,7 @@ anyone in your household have a serious health condition such as high
 blood pressure, heart disease, lung disease, cancer or diabetes?”? Or
 knowing someone who has died from COVID (“Did you personally know anyone
 who died from COVID-19?”?</p>
-<pre class="r"><code>reg.ftvax = lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+<pre class="r"><code>reg.ftvax = lm(FT_Vax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftvax </code></pre>
@@ -1914,7 +1902,7 @@ few more clues:</p>
 here! So let’s dive in to see what we can say about pandemic
 politics!</p>
 <p>What is the association with feelings toward the unvaccinated?</p>
-<pre class="r"><code>reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+<pre class="r"><code>reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + VaxStatus + HealthCond + CovidDeath,
    data = dat)
 
 reg.ftunvax</code></pre>
@@ -1924,11 +1912,11 @@ measuring!</p>
 <pre class="r"><code>reg.ftvax
 reg.ftunvax</code></pre>
 <p>So far we have only included binary variables from factors. But we
-can also include continuous variables (e.g., <code>age</code>). The
+can also include continuous variables (e.g., <code>Age</code>). The
 interpretation is always the same – <span class="math inline">\(\beta\)</span> is a predicted average change in
 <span class="math inline">\(y\)</span> from a one-unit change in <span class="math inline">\(X\)</span>, but now the meaning of “one-unit” may
-change. For <code>age</code> a one-unit change is the impact of another
-year. For <code>Qvaxpersonal</code> a one-unit change is the effect from
+change. For <code>Age</code> a one-unit change is the impact of another
+year. For <code>VaxStatus</code> a one-unit change is the effect from
 going from being unvaccinated to being vaccinated! <em>Always think
 about the units of X when interpreting <span class="math inline">\(\beta\)</span></em></p>
 </div>
@@ -1956,7 +1944,7 @@ vaccinated and unvaccinated. We nest the specifications so as to
 identify the relative importance of each set of potential covariates and
 to show how the interpretation of the relationship between covariates
 changes as additional confounders are accounted for.</p>
-<pre class="r"><code>reg.Demographics = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree,
+<pre class="r"><code>reg.Demographics = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree,
           data=dat)
 
 reg.Demographics</code></pre>
@@ -1969,7 +1957,7 @@ omitted category). Respondents who have a dependent under the age of 18
 in their household see less of a difference than those without children
 – perhaps reflecting the fact that not all children were eligible for a
 vaccine when the survey was administered.</p>
-<pre class="r"><code>reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking,
+<pre class="r"><code>reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask,
           data=dat)
 
 reg.DemographicsHeath</code></pre>
@@ -1987,7 +1975,7 @@ the source of difference is personal vaccination status. The average
 difference in affect between the vaccinated and unvaccinated is 63
 points higher among those who are vaccinated relative to unvaccinated
 respondents.</p>
-<pre class="r"><code>reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking + Qbornagain + Democrat + Republican,
+<pre class="r"><code>reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Kids + HealthCond + White + Black + Hispanic + Male + Age + SomeCollege + College + GradDegree + Qfearneedles + VaxStatus + TestPositive + CovidDeath + WearMask + BornAgain + Democrat + Republican,
           data=dat)
 
 reg.DemographicsHeathPID</code></pre>
