@@ -1,0 +1,419 @@
+---
+title: "Session 23. Multiple Regression and Causal Regression"
+author: "Prof. Josh Clinton"
+institute: "Vanderbilt University"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# Agenda
+
+- Multiple regression for understanding associations (Not Prediction or Causality)
+- Confounding (i.e., "Statistical Controls")
+- "All else equal"
+- "Nested Regression"
+- Evaluating competing hypotheses
+- Regression to find causality?
+- Indicator/Dummy Dependent Variables: *Linear Probability Model*
+- Indicator/Dummy Independent Variables 
+
+# Analyzing Partisan and Public Health Related Affect
+
+To begin, we can compare the distribution of thermometer scores by self-reported partisanship.  Not only is partisanship a well-recognized feature that organizes many opinions and behaviors, but increasing differences in how Democrats and Republicans perceive themselves and one another has resulted in many studies seeking to better understand the increase in affective polarization and its consequences.  As a result, we can use partisan-related affect to help benchmark affect towards other groups based on demographics and public health protocols designed to help combat the further spread of COVID 19.
+
+We might expect that affect regarding public health behavior are more pronounced -- in both the positive and negative directions -- than partisanship given the consequences of preventive actions.  While the perceived consequences of the other political party gaining power are increasingly cast in apocalyptic terms, the perceived consequences of the failure to control and manage the pandemic is literally death. Whereas politics is largely, but not exclusively, often discussed figuratively in terms of matters of life and death, attempts to control the pandemic are literally matters of life and death.
+
+**RESEARCH QUESTION: Are pandemic-related opinions more extreme than partisan opinions?**
+
+So we should predict that opinions regarding pandemic related policies are more intensely held than other policy views and that opinions towards those who agree and disagree may be more severe than normal political disagreements.
+
+But the source of these potentially intense opinions is less clear and the source has important consequences for the larger implications for how the public health measures may impact civil society writ large.  If the source of the heightened opinions are largely due to personal experiences with the pandemic or risk factors that cross partisan lines (e.g., parents with kids who are ineligible for a vaccine, individuals with high-risk health conditions, people who have lost someone due to the pandemic) then the differences may actually help reduce the level of polarized partisan affect.  Put differently, if aspects of the human condition matter then perhaps the impact of partisanship may be lessened by people realizing that the pandemic can affect us all.  If so, partisanship may matter less for individuals' opinions and behavior than pandemic-related experiences and risk factors that are more proximate and directly related to the pandemic.
+
+**RESEARCH QUESTION: How important is partisanship for pandemic-related opinions relative to personal risk factors?**
+
+Alternatively, given the level of partisan messaging that has occurred since the very beginning of the pandemic and the fact that Democrat and Republican leaders have often taken very different responses to the pandemic it is also possible that the pandemic has served only to further inflame pre-existing partisan differences.  Precisely because the public health measures are attempts to save lives and prevent death the pandemic may serve to increase the animosity of each side and individuals may come to perceive public health measures as signifying partisan identities. If so, opinions towards those that do and do not engage in preventive public health behavior should be driven largely by partisan identities.
+
+Of course, partisanship is a difficult concept to unpack as it includes cue-taking behavior by individuals who are following the messages sent by party leaders as well as behavior inspired by personal beliefs and opinions about the role of government and the larger world around them.  Because of this inevitable confounding, an important question is the extent to which partisan-related opinions and differences can be accounted for by differences in individuals' opinions and characteristics. How much, if at all, is any partisan difference in opinions towards the pandemic and pandemic related behavior explained by differences that partisans may have in their opinions about the role of government, the importance of self-reliance, their trust in science, their level of altruism, or their need to perform?  
+Put differently, how much of the difference is attributable to individual-level differences in beliefs? 
+
+**RESEARCH QUESTION: How important is partisanship for pandemic-related opinions relative to other orientations?**
+
+Regardless of whether the primary correlates of individuals opinions and behavior are personal risk factors, partisanship, or opinions about government and society in general, a question of secondary importance is whether individual affect is symmetric or asymmetric. It is well-established that Democrats are as favorable towards other Democrats as Republicans are towards other Republicans and also that the feeling that Democrats have towards Republicans are similar to the feeling that Republicans have towards Democrats. But it is unclear whether the same is true for pandemic related behavior.  How do the vaccinated perceive other vaccinated individuals relative to those who are unvaccinated?  And is the difference in affect larger, smaller, or similar to how unvaccinated individuals perceive the difference between the unvaccinated and vaccinated?  If animosity exists, does it go "both ways" or is it larger among either the vaccinated or unvaccinated.  A priori, it is unclear. On the one hand we might expect a larger difference for the vaccinated precisely because they are seeing the issue in terms of life and death. On the other hand, the people who have yet to be vaccinated may be especially extreme in their opinions and beliefs and they may be strident in their opinions.  They may take the "live free or die" mantra literally.
+
+**RESEARCH QUESTION: Are the effects larger for some groups than others?**
+
+# Data
+
+Our investigation leverages two types of data.  First, we have a series of direct elicitation questions that ask each respondent their opinions on a variety of issues and gives them responses to choose from when answering.  This is useful for benchmarking the survey to prior surveys and also to help establish the comparability of results across individuals and groups.  
+
+We also ask about particular policy items -- support for requiring school kids to be vaccinated, requiring a vaccination to fly on an airplane, whether employers should be able to fire unvaccinated employees and whether it is acceptable to charge the unvaccinated higher health premiums.
+
+Our basic questions to assess feelings toward others is measured using a "feeling thermometer:"
+
+![Feeling Thermometer Battery](figs/BrowserTherm1.png)
+
+Let's start:
+
+```{r, message = FALSE}
+library(tidyverse)
+dat = read.csv("pandemic.csv")
+```
+
+There is a lot of data here!
+
+```{r}
+glimpse(dat)
+```
+
+| Variable | Description |
+|---|---|
+| `QPID` | "Generally speaking, do you think of yourself as a..." 1 = Democrat, 2 = Republican, 3 = Independent |
+| `Party` | The same answer as text: Democrat, Republican, or Independent |
+| `Qvaxpersonal` | "Have you personally received the COVID-19 vaccine?" 1 = Yes, 0 = No |
+| `c_Masking` | 1 = wears a mask in a grocery store every time or most of the time, 0 = some of the time or never |
+| `Qtestedpositive` | "Have you or someone in your household ever tested positive for COVID-19?" 1 = Yes, 0 = No |
+| `KnowCovidDeath` | "Did you personally know anyone who died from COVID-19?" 1 = Yes, 0 = No |
+| `Qhealthcondition` | "Do you or anyone in your household have a serious health condition such as high blood pressure, heart disease, lung disease, cancer or diabetes?" 1 = Yes, 0 = No |
+| `Qfearneedles` | "Are you afraid of going to the doctor because they may want to draw blood, give you a shot, or otherwise poke you with a needle?" 1 = Yes, 0 = No |
+| `age` | Age in years |
+| `d_GenderMale` | 1 = male, 0 = otherwise |
+| `Race_White` | 1 = White, 0 = otherwise |
+| `Race_Black` | 1 = Black or African-American, 0 = otherwise |
+| `Qhispanic` | "Are you of Hispanic, Latino, or Spanish origin?" 1 = Yes, 0 = No |
+| `Qkids` | "Are you the parent or guardian of any child under the age of 18 living in your household?" 1 = Yes, 0 = No |
+| `Qbornagain` | "Would you describe yourself as a "born-again" or evangelical Christian?" 1 = Yes, 0 = No |
+| `SomeCollege` | 1 = some college, 0 = otherwise |
+| `College` | 1 = two-year or four-year college degree, 0 = otherwise |
+| `GradDegree` | 1 = graduate degree, 0 = otherwise. (Respondents with a high school degree or less are 0 on all three education indicators.) |
+| `FT_Dem`, `FT_Rep` | Feeling thermometer (0 to 100) toward Democrats; Republicans |
+| `FT_Whites`, `FT_Blacks`, `FT_AsAms`, `FT_Latinos` | Feeling thermometer (0 to 100) toward Whites; Blacks; Asian-Americans; Latinos |
+| `FT_Mask`, `FT_Unmask` | Feeling thermometer (0 to 100) toward people who always wear masks in public; people who never wear masks in public |
+| `FT_Vax`, `FT_Unvax` | Feeling thermometer (0 to 100) toward people who are vaccinated against COVID-19; people who will not accept the COVID-19 vaccine |
+| `FT_IncTaxCheat`, `FT_HandicapParkers`, `FT_Smokers`, `FT_SigOverweight` | Feeling thermometer (0 to 100) toward people who cheat on their income taxes; park in handicapped spots to save time; smoke cigarettes; are significantly overweight |
+
+First, some basic summary statistics about the respondents to our survey to establish that the raw, unweighted data roughly reflects reality.  To do this let's use the `summarize_all` function.
+
+```{r}
+dat |>
+  rename(Vax = Qvaxpersonal,
+         WearMask = c_Masking,
+         CovidDeath = KnowCovidDeath,
+         TestPositive = Qtestedpositive,
+         Age = age,
+         Male = d_GenderMale,
+         White = Race_White,
+         Black = Race_Black,
+         Hispanic = Qhispanic,
+         Kids = Qkids,
+         HealthCond = Qhealthcondition,
+         BornAgain = Qbornagain) |>
+  select(Vax,WearMask,TestPositive,CovidDeath,Age,Male,White,Black,Hispanic,Kids,HealthCond,BornAgain) |>
+  summarise_all(mean,na.rm=TRUE)
+```
+
+Now let's consider the average thermometer scores associated with each group for self-identified Democrats and Republicans.  
+
+```{r}
+dat |>
+  group_by(Party) |>
+  select(starts_with("FT_")) |>
+  summarize_all(mean,na.rm=TRUE)
+```
+
+Well-known differences emerge when considering in-group (i.e., Democrats evaluating Democrats and Republicans evaluating Republicans) and out-group (Democrats evaluating Republicans and Republicans evaluating Democrats) affect and the differences appear largely symmetric.  Democrats feel similarly towards other Democrats what Republicans feel towards other Republicans and how Democrats feel towards Republicans is reciprocated by Republicans. Some groups receive similarly levels of average affect among Democrats and Republicans. With some differences, both Democrats and Republicans think warmly of most racial and ethnic groups and cold towards those who illegally park in handicap spots and who cheat on their taxes.  Democrats and Republicans are equally "indifferent" towards individuals who are significantly overweight.
+
+When considering the affect towards public health measures we see clearly partisan differences that are assuredly related to the partisan messaging that has arisen around the public health responses.  Republicans have slightly more affect towards those who are vaccinated and/or wear masks relative to those who do not, but the differences are small.  In contrast, the affect that Democrats have towards these groups is more extreme than the affect they have towards Republicans.  Democrats are more affective towards those who are vaccinated and who wear masks than they are towards their fellow Democrats.  And they are less affective towards the unvaccinated and unmasked than they are towards Republicans.  In fact, Democrats think of the unvaccinated and unmasked similarly to how they feel about individuals who cheat on their income taxes.  While they think a bit better of these individuals than they do towards people who illegally park in handicapped spots, the difference is not sizable.
+
+**INTUITION TEST: How do we know if these are different from zero? i.e., whether Democrats' feelings toward Democrats is different from Republicans' feelings toward Democrats?  Or if Democrats' feelings toward Democrats are different from Democrats' feelings toward the vaccinated?**^[Test yourself! Can you do this?  We are going to punt on this and focus on point estimates with big differences that we can be confident of.]
+
+
+How does this compare by personal vaccination status?
+
+```{r}
+dat |>
+  drop_na(Qvaxpersonal) |>
+  group_by(Qvaxpersonal) |>
+  select(starts_with("FT_")) |>
+  summarize_all(mean,na.rm=TRUE)
+```
+
+So we also see big differences!  
+
+But aren't Democrats more likely to be vaccinated?  Put differently, is partisanship a *confounder* when estimation the relationship with personal vaccination status?  Maybe the correlation we are detecting between partisanship and feelings toward the vaccinated are actually due to the fact that Democrats are more likely to be vaccinated than Republicans.  Or maybe it is the other way around, the association we find between personal vaccination status and feelings toward the vaccinated is entirely a function of Democrats being supportive of a group that is consistent with a policy being pushed by their political leaders.  Because we are using *observational data* -- we cannot determine which is true! We can only compare the relative correlations and use that to say something about the world.
+
+```{r}
+dat |>
+  drop_na(Party) |>
+  group_by(Party) |>
+  summarize(PctVaccinated = mean(Qvaxpersonal,na.rm=TRUE))
+```
+      
+Yes!  So how do we know whether these differences are related to differences in vaccination or partisanship?  **NOTE THAT NEITHER OF THESE IS CAUSAL!! WE ARE ONLY LOOKING AT AN ASSOCIATION**  
+
+This is where a multiple linear regression comes into play!  A multiple linear regression allows us to estimate the relationship between two variables **conditional on other included variables**.  Sometimes we say this using the language **all else equal** or, if you are feeling fancy, **ceteris paribus**.
+
+\[ Y = \alpha + \beta_1 Partisanship + \beta_2 Vaccinated + \epsilon \]
+
+where: 
+
+- $\alpha$ is the y-intercept -- i.e., the average value of Y when `Partisanship == 0` and `Vaccinated == 0`.
+- $\beta_1$ is the effect of a one-unit (i.e. `1`) change in the `Partisanship` measure _for a fixed level of `Vaccinated`_.
+- $\beta_2$ is the effect of a one-unit (i.e. `1`) change in the `Vaccinated` measure _for a fixed level of `Partisanship`_.
+
+```{r}
+lm(FT_Vax ~ QPID + Qvaxpersonal,
+   data = dat)
+```
+So a one unit change in `QPID` is associated with a `-3.442` change in thermometer score (out of a 100 point scale).  But what does that even mean?  What is `QPID` measured using?
+
+```{r}
+dat |> count(QPID)
+```
+
+Does that make sense?  Going from 1 to 2 is the same as going from 2 to 3? Which is half as much as going from 1 to 3?
+
+Instead, let's create a binary independent variable. 
+
+```{r}
+dat = dat |>
+  mutate(Democrat = if_else(Party == "Democrat",1,0),
+         Republican = if_else(Party == "Republican",1,0))
+
+# Check to make sure recoding worked
+dat |>
+  count(QPID,Party,Democrat,Republican)
+```
+
+\[ Y = \alpha + \beta_1 Democrat + \beta_2 Republican + \beta_3 Vaccinated + \epsilon \]
+
+```{r}
+lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal,
+   data = dat)
+```
+
+So now the meaning of `Democrat` and `Republican` is relative to the omitted category (`Independent`).  So Democrats are roughly 6 points more favorable and Republicans are 3.5 points less favorable.  Both are small relative to the 23 points associated with being vaccinated.
+
+Test yourself: so can you interpret what the average thermometer score is being predicted for every type of person based on their partisanship and vaccination status?
+
+To test your understanding, what do each of the following coefficients mean?
+
+- `(Intercept)`
+- `Democrat`
+- `Republican`
+- `Qvaxpersonal`
+
+Given that, can we say something about the effect of partisanship versus personal vaccination status on which has a larger effect on expressed warmth toward those who are vaccinated?  
+
+- How would you quantify the "effect/association" of partisanship?
+- How would you quantify the "effect/association" of personal vaccination status?
+- How would you compare?
+
+But what about other factors?  Does having a personal health condition affect your feelings toward those who are unvaccinated ("Do you or anyone in your household have a serious health condition such as high blood pressure, heart disease, lung disease, cancer or diabetes?"?  Or knowing someone who has died from COVID ("Did you personally know anyone who died from COVID-19?"?
+
+```{r}
+reg.ftvax = lm(FT_Vax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+   data = dat)
+
+reg.ftvax 
+```
+
+What does this show?  
+
+Taking a look at the `summary` is also useful and gives a few more clues:
+
+```{r}
+summary(reg.ftvax)
+```
+
+But we have lots of possible dependent and independent variables here!  So let's dive in to see what we can say about pandemic politics!
+
+What is the association with feelings toward the unvaccinated?
+
+```{r}
+reg.ftunvax = lm(FT_Unvax ~ Democrat + Republican + Qvaxpersonal + Qhealthcondition + KnowCovidDeath,
+   data = dat)
+
+reg.ftunvax
+```
+
+How do you interpret the difference?  Is there evidence of an asymmetric effect?  Think about what each of the coefficient is measuring!
+
+```{r}
+reg.ftvax
+reg.ftunvax
+```
+
+So far we have only included binary variables from factors. But we can also include continuous variables (e.g., `age`).  The interpretation is always the same -- $\beta$ is a predicted average change in $y$ from a one-unit change in $X$, but now the meaning of "one-unit" may change.  For `age` a one-unit change is the impact of another year.  For `Qvaxpersonal` a one-unit change is the effect from going from being unvaccinated to being vaccinated!  *Always think about the units of X when interpreting $\beta$*
+
+# Including lots of predictors/covariates!
+
+Regression is using statistical controls to account for possible *confounders* -- i.e., anything else that may be related to the outcome of interest!  The goal as a data scientist is to think about all of the possible things that could effect the outcome of interest (dependent variable) and then try to measure those confounders and include them in our regression.  If and only if there are no sources of difference can we even start to think that our regression may be causal.  
+
+Most of the time in the social sciences we have no hope of obtaining causal estimates using a regression and observational data.  Instead, the goal is to compare the relative size of various associations to make a conclusion about whether a relationship is positive or negative and/or whether one variable has a stronger association than some other variable.
+
+In particular, how much of the difference in affect being graphed above can we explain as a function of demographics, personal experiences with COVID, and partisanship?  To explore this can run a bunch of  regressions predicting the difference in thermometer scores towards the vaccinated and unvaccinated.  We nest the specifications so as to identify the relative importance of each set of potential covariates and to show how the interpretation of the relationship between covariates changes as additional confounders are accounted for.
+
+```{r}
+reg.Demographics = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree,
+          data=dat)
+
+reg.Demographics
+```
+
+The results of `reg.Demographics` reveals that education level is strongly related to differences in affect between the vaccinated and unvaccinated. Among those with graduate degrees, the difference in average affect is nearly 30 points larger on the difference relative to those with a High School degree or less (the omitted category).  Respondents who have a dependent under the age of 18 in their household see less of a difference than those without children -- perhaps reflecting the fact that not all children were eligible for a vaccine when the survey was administered.
+
+```{r}
+reg.DemographicsHeath = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking,
+          data=dat)
+
+reg.DemographicsHeath
+```
+
+The apparent relationship between education and affect, however, is entirely due to unmeasured differences in vaccination status and personal experiences with the pandemic. In other words, the relationship is "fake" and confounded by other characteristics. As `reg.DemographicsHeath` makes clear, once we control for these aspects there is no longer any correlation between demographics and affective differences between the vaccinated and unvaccinated.  Those who have experienced a personal loss due to COVID are more likely to feel differentially favorably towards the vaccinated relative to those who have not experienced loss (by about 4 points on the different), but the source of difference is personal vaccination status.  The average difference in affect between the vaccinated and unvaccinated is 63 points higher among those who are vaccinated relative to unvaccinated respondents.
+
+```{r}
+reg.DemographicsHeathPID = lm(FT_Vax - FT_Unvax ~ Qkids + Qhealthcondition + Race_White + Race_Black + Qhispanic + d_GenderMale + age + SomeCollege + College + GradDegree + Qfearneedles + Qvaxpersonal + Qtestedpositive + KnowCovidDeath + c_Masking + Qbornagain + Democrat + Republican,
+          data=dat)
+
+reg.DemographicsHeathPID
+```
+
+Including politically-relevant characteristics such as self-reported partisanship and self-described "born again" status in `reg.DemographicsHeathPID` decreases some of this predicted gap, but the difference that is attributable to vaccination status is more impactful than the difference that is due to partisanship.  Vaccinated respondents perceive a nearly 57 point difference in affect towards the vaccinated and unvaccinated individuals, and Republicans perceive a 30 point smaller gap between those two groups than Democrats.  Those who self-identify as "born again" are even less likely to express a difference in affect towards the vaccinated and unvaccinated even controlling for partisanship.
+
+# Revisiting the Social Pressure Experiment with Multiple Treatments
+
+The 2006 Michigan August primary experiment
+
+- Dependent Variable: Did voter vote in the 2006 primary election? (1 = Yes, 0 = No)
+
+Randomly select registered voters from the voter file and send postcards with different, randomly assigned, messages:
+
+- No message (Control Group)
+- Civic duty message
+- “You are being studied” message (*Hawthorne Effect*)
+- Neighborhood social pressure message
+
+```{r  message = FALSE}
+library(tidyverse)
+social = read.csv("socialpressure.csv")
+```
+
+| Variable | Description |
+|---|---|
+| `messages` | Group the voter was assigned to: Control, Civic Duty, Hawthorne, or Neighbors |
+| `primary2006` | Did voter vote in the 2006 primary election? (1 = Yes, 0 = No) |
+
+So we know that our treatment variable `messages` is a categorical and each value of the variable is a character, not a number.  
+```{r}
+social |>
+  count(messages)
+```
+
+What is the Sample Average Treatment Effect?  $\bar{X}_{Neighbors} - \bar{X}_{Control}$
+
+```{r}
+EstMeans = social |>
+  group_by(messages) |>
+  summarize(AvgTurnout = mean(primary2006,na.rm=TRUE))
+
+EstMeans
+```
+
+# Regression as a Difference of Means - and introducing the Linear Probability Model!
+
+Let us consider how we can use linear regression to estimate the relationship.
+
+To use this in a regression we need to change `messages` from character to a numeric indicator using our wrangling skills.  We can use the `if_else` to create indicator/dummy variables -- one for each unique value of `messages`.
+
+```{r}
+social = social |>
+  mutate(CivicDuty = if_else(messages == "Civic Duty",1,0),
+         Hawthorne = if_else(messages == "Hawthorne",1,0),
+         Neighbors = if_else(messages == "Neighbors",1,0))
+
+# Check to make sure recoding worked
+social |>
+  count(messages,CivicDuty,Hawthorne,Neighbors)
+```
+
+So now we can run our causal regression!
+
+\[ \mbox{Primary2006}_i= \alpha + \beta_1 \mbox{ Civic Duty}_i + \beta_2 \mbox{ Hawthorne}_i + \beta_3 \mbox{ Neighbors} + \epsilon_i \]
+
+where:
+
+- $\mbox{Primary2006}_i$ : Did Individual $i$ vote in 2006 primary? (1,0)
+- $\mbox{Civic Duty}_i$ : Is individual $i$ assigned to Civic Duty group? (1,0)
+- $\mbox{Hawthorne}_i$ : Is individual $i$ assigned to Hawthorne group? (1,0)
+- $\mbox{Neighbors}_i$ : Is individual $i$ assigned to Neighbors group? (1,0)
+
+
+What is $\alpha$, $\beta_1$, $\beta_2$, $\beta_3$?
+
+- $\alpha$ : Average value of $Y_i$ when $X_i = 0$. *Average turnout Among Control*
+- $\beta_1$ : Predicted Change in $Y_i$ from a one-unit change in $\mbox{Civic Duty}_i$. *SATE of Civic Duty*
+- $\beta_2$ : Predicted Change in $Y_i$ from a one-unit change in $\mbox{Hawthorne}_i$. *SATE of Hawthorne*
+- $\beta_3$ : Predicted Change in $Y_i$ from a one-unit change in $\mbox{Neighbors}_i$. *SATE of Neighbors*
+
+How do we interpret $\hat{Y}_i$?  
+
+- This is the predicted turnout of respondent $i$ in 2006.
+- Because $Y_i \in {0,1}$ this means that we can interpret $\hat{Y}_i$ as the *predicted probability of $i$ voting*.^[NOTE: Technically nothing constrains $\hat{Y}_i \in [0,1]$ which means that predictions of probabilities less than 0 and greater than 1 are possible. For this reason, we also have specific models (e.g., "logit" and "probit" among others) that are designed to ensure that this does not happen.  (Most of the time in the social sciences the results are pretty similar.)]
+
+```{r}
+summary(lm(primary2006 ~ CivicDuty + Hawthorne + Neighbors, data = social))
+```
+
+Look familiar?  $\beta$ is estimating the SATE because it is the difference from the intercept -- which is the average turnout among the Control group _given how we have defined this specification_!
+
+We are able to give these results a causal interpretation because:
+
+1) Our (randomized) research design -- i.e., it is not the fact we are running a regression!
+
+2) We have correctly specified the parameters of the model -- i.e., the treatment is our binary independent variable
+
+_So you're telling me correlation equals causation ?!?!_
+
+NOTE:
+
+- For a binary treatment, regression recovers the average estimated treatment effect ($\beta$).
+- *Randomization* of treatment allows a causal interpretation of $\beta$.
+- Causality by _design_, not by regression.
+- This is not always the case!
+
+Formula: 
+\[\mbox{GPA}_i= \alpha + \beta \mbox{ Ride Bikes}_i + \epsilon_i\]
+
+-  Similar structure, but *not* causal!
+
+# Predicted Values?
+
+Predicted values in this specification give the average outcome under each condition.
+
+- For Control:  $\mbox{Avg. Turnout} = \hat{\alpha}$
+- For Factor 1 (Civic Duty): $\mbox{Avg. Turnout} = \hat{\alpha} + \hat{\beta}_1$
+- For Factor 2 (Hawthorne): $\mbox{Avg. Turnout} = \hat{\alpha} + \hat{\beta}_2$
+- For Factor 3 (Neighbors): $\mbox{Avg. Turnout} = \hat{\alpha} + \hat{\beta}_3$
+
+# Summary
+
+- Regression does not make something causal -- only **design** can do that!
+- Regression is not magical - just mathematics with known properties/implications.
+- Interpretation is key.
+
+# New R Functions Introduced in Session 23
+
+Functions introduced in earlier sessions are intentionally omitted.
+
+| Function | What it does |
+|---|---|
+| `summarize_all()` | Applies the same summary, such as `mean`, to every variable. |
+| `starts_with()` | Selects every variable whose name starts with the given text. |
