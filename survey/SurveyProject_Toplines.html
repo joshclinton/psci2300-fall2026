@@ -1483,10 +1483,11 @@ border-radius: 0px;
 </div>
 
 
-<p>Each table gives the number of respondents choosing an answer (N),
-the unweighted percent, and the percent weighted with <code>wts</code>.
-Percents are among the respondents who were asked the question. 2,068
-registered voters completed the survey.</p>
+<p>Each table gives the numeric code for an answer in
+<code>survey_codes.csv</code>, the number of respondents choosing it
+(N), the unweighted percent, and the percent weighted with
+<code>wts</code>. Percents are among the respondents who were asked the
+question. 2,068 registered voters completed the survey.</p>
 <div id="vote" class="section level1">
 <h1>2026 vote</h1>
 <p><strong>VANdem1.</strong> Many people weren’t able to vote in the
@@ -1496,6 +1497,7 @@ able to vote, or for some reason were you unable to vote?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1504,12 +1506,14 @@ able to vote, or for some reason were you unable to vote?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, I voted in 2026</td>
 <td align="right">1742</td>
 <td align="right">84.2</td>
 <td align="right">86.3</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">No, I did not vote in 2026</td>
 <td align="right">326</td>
 <td align="right">15.8</td>
@@ -1524,6 +1528,7 @@ candidate or someone else?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1532,18 +1537,21 @@ candidate or someone else?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Democratic U.S. House candidate</td>
 <td align="right">980</td>
 <td align="right">56.3</td>
 <td align="right">51.6</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Republican U.S. House candidate</td>
 <td align="right">708</td>
 <td align="right">40.6</td>
 <td align="right">45.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Someone else</td>
 <td align="right">54</td>
 <td align="right">3.1</td>
@@ -1557,10 +1565,12 @@ candidate or someone else?</p>
 <p><strong>VAN1.</strong> To begin, surveys are done on a lot of topics.
 Which of the following topics are you most interested in? Please select
 all that apply.</p>
-<p>Asked of 2,068 respondents. Percent selecting each option.</p>
+<p>Asked of 2,068 respondents. Percent selecting each option (coded 1 if
+selected, 0 if not).</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Variable</th>
 <th align="left">Option</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1569,42 +1579,49 @@ all that apply.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">VAN1_1</td>
 <td align="left">Politics</td>
 <td align="right">1088</td>
 <td align="right">52.6</td>
 <td align="right">53.0</td>
 </tr>
 <tr class="even">
+<td align="left">VAN1_2</td>
 <td align="left">Sports</td>
 <td align="right">859</td>
 <td align="right">41.5</td>
 <td align="right">40.6</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN1_3</td>
 <td align="left">Culture and entertainment</td>
 <td align="right">838</td>
 <td align="right">40.5</td>
 <td align="right">38.8</td>
 </tr>
 <tr class="even">
+<td align="left">VAN1_4</td>
 <td align="left">Personal finance and money</td>
 <td align="right">767</td>
 <td align="right">37.1</td>
 <td align="right">38.2</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN1_5</td>
 <td align="left">Lifestyle issues</td>
 <td align="right">805</td>
 <td align="right">38.9</td>
 <td align="right">38.2</td>
 </tr>
 <tr class="even">
+<td align="left">VAN1_6</td>
 <td align="left">Travel</td>
 <td align="right">839</td>
 <td align="right">40.6</td>
 <td align="right">43.1</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN1_7</td>
 <td align="left">Other</td>
 <td align="right">230</td>
 <td align="right">11.1</td>
@@ -1621,6 +1638,7 @@ the United States’ greatest competitor?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1629,30 +1647,35 @@ the United States’ greatest competitor?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">China</td>
 <td align="right">1548</td>
 <td align="right">74.9</td>
 <td align="right">77.3</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Russia</td>
 <td align="right">220</td>
 <td align="right">10.6</td>
 <td align="right">9.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">U.K.</td>
 <td align="right">106</td>
 <td align="right">5.1</td>
 <td align="right">5.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Iran</td>
 <td align="right">115</td>
 <td align="right">5.6</td>
 <td align="right">4.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">North Korea</td>
 <td align="right">79</td>
 <td align="right">3.8</td>
@@ -1666,6 +1689,7 @@ U.S. national security has changed?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1674,30 +1698,35 @@ U.S. national security has changed?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Greatly improved</td>
 <td align="right">125</td>
 <td align="right">12.0</td>
 <td align="right">12.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat improved</td>
 <td align="right">226</td>
 <td align="right">21.8</td>
 <td align="right">20.3</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not changed</td>
 <td align="right">262</td>
 <td align="right">25.2</td>
 <td align="right">24.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Somewhat declined</td>
 <td align="right">256</td>
 <td align="right">24.7</td>
 <td align="right">24.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Greatly declined</td>
 <td align="right">169</td>
 <td align="right">16.3</td>
@@ -1711,6 +1740,7 @@ assess the overall state of U.S. national security?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1719,30 +1749,35 @@ assess the overall state of U.S. national security?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Greatly improved</td>
 <td align="right">124</td>
 <td align="right">12.0</td>
 <td align="right">12.2</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat improved</td>
 <td align="right">219</td>
 <td align="right">21.3</td>
 <td align="right">22.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not changed</td>
 <td align="right">283</td>
 <td align="right">27.5</td>
 <td align="right">25.6</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Somewhat declined</td>
 <td align="right">239</td>
 <td align="right">23.2</td>
 <td align="right">24.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Greatly declined</td>
 <td align="right">165</td>
 <td align="right">16.0</td>
@@ -1757,6 +1792,7 @@ these categories:</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1765,6 +1801,7 @@ these categories:</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 (Weak)</td>
 <td align="right">137</td>
 <td align="right">6.6</td>
@@ -1772,17 +1809,20 @@ these categories:</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">304</td>
 <td align="right">14.7</td>
 <td align="right">15.0</td>
 </tr>
 <tr class="odd">
 <td align="left">3</td>
+<td align="left">3</td>
 <td align="right">675</td>
 <td align="right">32.6</td>
 <td align="right">31.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">4 (Strong)</td>
 <td align="right">952</td>
 <td align="right">46.0</td>
@@ -1794,6 +1834,7 @@ these categories:</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1802,6 +1843,7 @@ these categories:</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 (Weak)</td>
 <td align="right">424</td>
 <td align="right">20.5</td>
@@ -1809,17 +1851,20 @@ these categories:</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">652</td>
 <td align="right">31.5</td>
 <td align="right">32.8</td>
 </tr>
 <tr class="odd">
 <td align="left">3</td>
+<td align="left">3</td>
 <td align="right">653</td>
 <td align="right">31.6</td>
 <td align="right">31.8</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">4 (Strong)</td>
 <td align="right">339</td>
 <td align="right">16.4</td>
@@ -1831,6 +1876,7 @@ these categories:</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1839,6 +1885,7 @@ these categories:</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 (Weak)</td>
 <td align="right">170</td>
 <td align="right">8.2</td>
@@ -1846,17 +1893,20 @@ these categories:</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">388</td>
 <td align="right">18.8</td>
 <td align="right">19.4</td>
 </tr>
 <tr class="odd">
 <td align="left">3</td>
+<td align="left">3</td>
 <td align="right">890</td>
 <td align="right">43.0</td>
 <td align="right">43.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">4 (Strong)</td>
 <td align="right">620</td>
 <td align="right">30.0</td>
@@ -1868,6 +1918,7 @@ these categories:</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1876,6 +1927,7 @@ these categories:</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 (Weak)</td>
 <td align="right">460</td>
 <td align="right">22.2</td>
@@ -1883,17 +1935,20 @@ these categories:</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">592</td>
 <td align="right">28.6</td>
 <td align="right">28.1</td>
 </tr>
 <tr class="odd">
 <td align="left">3</td>
+<td align="left">3</td>
 <td align="right">660</td>
 <td align="right">31.9</td>
 <td align="right">33.1</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">4 (Strong)</td>
 <td align="right">356</td>
 <td align="right">17.2</td>
@@ -1909,6 +1964,7 @@ protect U.S. national security interests.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1917,30 +1973,35 @@ protect U.S. national security interests.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">230</td>
 <td align="right">22.2</td>
 <td align="right">21.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">271</td>
 <td align="right">26.1</td>
 <td align="right">26.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">175</td>
 <td align="right">16.9</td>
 <td align="right">18.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">219</td>
 <td align="right">21.1</td>
 <td align="right">21.4</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">143</td>
 <td align="right">13.8</td>
@@ -1956,6 +2017,7 @@ develop new technologies such as cancer treatments.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -1964,30 +2026,35 @@ develop new technologies such as cancer treatments.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">248</td>
 <td align="right">24.1</td>
 <td align="right">24.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">289</td>
 <td align="right">28.1</td>
 <td align="right">29.3</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">174</td>
 <td align="right">16.9</td>
 <td align="right">16.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">181</td>
 <td align="right">17.6</td>
 <td align="right">16.9</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">138</td>
 <td align="right">13.4</td>
@@ -2001,6 +2068,7 @@ result of less regulation on other people)?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2009,30 +2077,35 @@ result of less regulation on other people)?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">267</td>
 <td align="right">25.7</td>
 <td align="right">26.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">447</td>
 <td align="right">43.1</td>
 <td align="right">42.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">129</td>
 <td align="right">12.4</td>
 <td align="right">12.3</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">51</td>
 <td align="right">4.9</td>
 <td align="right">4.3</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">144</td>
 <td align="right">13.9</td>
@@ -2046,6 +2119,7 @@ technologies?1 = (negatively) 10 = (positively)</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2054,6 +2128,7 @@ technologies?1 = (negatively) 10 = (positively)</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 - Very negatively</td>
 <td align="right">368</td>
 <td align="right">17.8</td>
@@ -2061,11 +2136,13 @@ technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">92</td>
 <td align="right">4.4</td>
 <td align="right">4.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">3</td>
 <td align="right">132</td>
 <td align="right">6.4</td>
@@ -2073,11 +2150,13 @@ technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">4</td>
+<td align="left">4</td>
 <td align="right">132</td>
 <td align="right">6.4</td>
 <td align="right">6.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">5</td>
 <td align="right">315</td>
 <td align="right">15.2</td>
@@ -2085,11 +2164,13 @@ technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">6</td>
+<td align="left">6</td>
 <td align="right">218</td>
 <td align="right">10.5</td>
 <td align="right">10.9</td>
 </tr>
 <tr class="odd">
+<td align="left">7</td>
 <td align="left">7</td>
 <td align="right">205</td>
 <td align="right">9.9</td>
@@ -2097,17 +2178,20 @@ technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">8</td>
+<td align="left">8</td>
 <td align="right">226</td>
 <td align="right">10.9</td>
 <td align="right">11.7</td>
 </tr>
 <tr class="odd">
 <td align="left">9</td>
+<td align="left">9</td>
 <td align="right">130</td>
 <td align="right">6.3</td>
 <td align="right">6.2</td>
 </tr>
 <tr class="even">
+<td align="left">10</td>
 <td align="left">10 - Very positively</td>
 <td align="right">250</td>
 <td align="right">12.1</td>
@@ -2122,6 +2206,7 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2130,6 +2215,7 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">1 - Very negatively</td>
 <td align="right">233</td>
 <td align="right">11.3</td>
@@ -2137,11 +2223,13 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">2</td>
+<td align="left">2</td>
 <td align="right">74</td>
 <td align="right">3.6</td>
 <td align="right">3.9</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">3</td>
 <td align="right">142</td>
 <td align="right">6.9</td>
@@ -2149,11 +2237,13 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">4</td>
+<td align="left">4</td>
 <td align="right">206</td>
 <td align="right">10.0</td>
 <td align="right">9.9</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">5</td>
 <td align="right">442</td>
 <td align="right">21.4</td>
@@ -2161,11 +2251,13 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">6</td>
+<td align="left">6</td>
 <td align="right">274</td>
 <td align="right">13.2</td>
 <td align="right">12.8</td>
 </tr>
 <tr class="odd">
+<td align="left">7</td>
 <td align="left">7</td>
 <td align="right">231</td>
 <td align="right">11.2</td>
@@ -2173,17 +2265,20 @@ view developing AI technologies?1 = (negatively) 10 = (positively)</p>
 </tr>
 <tr class="even">
 <td align="left">8</td>
+<td align="left">8</td>
 <td align="right">170</td>
 <td align="right">8.2</td>
 <td align="right">8.4</td>
 </tr>
 <tr class="odd">
 <td align="left">9</td>
+<td align="left">9</td>
 <td align="right">105</td>
 <td align="right">5.1</td>
 <td align="right">4.9</td>
 </tr>
 <tr class="even">
+<td align="left">10</td>
 <td align="left">10 - Very positively</td>
 <td align="right">191</td>
 <td align="right">9.2</td>
@@ -2203,6 +2298,7 @@ businesses?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2211,30 +2307,35 @@ businesses?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">432</td>
 <td align="right">41.9</td>
 <td align="right">39.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">317</td>
 <td align="right">30.7</td>
 <td align="right">29.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">109</td>
 <td align="right">10.6</td>
 <td align="right">12.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">88</td>
 <td align="right">8.5</td>
 <td align="right">9.7</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">86</td>
 <td align="right">8.3</td>
@@ -2250,6 +2351,7 @@ healthcare?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2258,30 +2360,35 @@ healthcare?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">515</td>
 <td align="right">49.7</td>
 <td align="right">46.6</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">252</td>
 <td align="right">24.3</td>
 <td align="right">25.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">96</td>
 <td align="right">9.3</td>
 <td align="right">10.4</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">92</td>
 <td align="right">8.9</td>
 <td align="right">9.7</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">81</td>
 <td align="right">7.8</td>
@@ -2295,6 +2402,7 @@ workplace ran as if you’d never been there?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2303,36 +2411,42 @@ workplace ran as if you’d never been there?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Under a week</td>
 <td align="right">105</td>
 <td align="right">20.5</td>
 <td align="right">19.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">1 to 4 weeks</td>
 <td align="right">102</td>
 <td align="right">19.9</td>
 <td align="right">19.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">1 to 6 months</td>
 <td align="right">136</td>
 <td align="right">26.6</td>
 <td align="right">30.6</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">6 to 12 months</td>
 <td align="right">56</td>
 <td align="right">10.9</td>
 <td align="right">10.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">More than a year</td>
 <td align="right">49</td>
 <td align="right">9.6</td>
 <td align="right">9.3</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">It never fully would</td>
 <td align="right">64</td>
 <td align="right">12.5</td>
@@ -2347,6 +2461,7 @@ there?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2355,36 +2470,42 @@ there?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Under a week</td>
 <td align="right">107</td>
 <td align="right">20.7</td>
 <td align="right">19.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">1 to 4 weeks</td>
 <td align="right">131</td>
 <td align="right">25.4</td>
 <td align="right">25.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">1 to 6 months</td>
 <td align="right">138</td>
 <td align="right">26.7</td>
 <td align="right">28.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">6 to 12 months</td>
 <td align="right">47</td>
 <td align="right">9.1</td>
 <td align="right">9.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">More than a year</td>
 <td align="right">46</td>
 <td align="right">8.9</td>
 <td align="right">8.9</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">It never fully would</td>
 <td align="right">47</td>
 <td align="right">9.1</td>
@@ -2395,15 +2516,17 @@ there?</p>
 <p><strong>VAN11.</strong> Suppose you were applying for a job. Would
 you prefer that your qualifications be evaluated by:</p>
 <p>Asked of 2,068 respondents.</p>
-<table style="width:100%;">
+<table>
 <colgroup>
-<col width="57%" />
-<col width="7%" />
-<col width="19%" />
-<col width="16%" />
+<col width="6%" />
+<col width="53%" />
+<col width="6%" />
+<col width="17%" />
+<col width="15%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2412,18 +2535,21 @@ you prefer that your qualifications be evaluated by:</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">An artificial intelligence (AI) system</td>
 <td align="right">232</td>
 <td align="right">11.2</td>
 <td align="right">11.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A human evaluator</td>
 <td align="right">1593</td>
 <td align="right">77.0</td>
 <td align="right">78.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No preference</td>
 <td align="right">243</td>
 <td align="right">11.8</td>
@@ -2437,6 +2563,7 @@ to which number?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2445,36 +2572,42 @@ to which number?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">$5 trillion</td>
 <td align="right">129</td>
 <td align="right">6.2</td>
 <td align="right">6.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">$10 trillion</td>
 <td align="right">147</td>
 <td align="right">7.1</td>
 <td align="right">6.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">$20 trillion</td>
 <td align="right">230</td>
 <td align="right">11.1</td>
 <td align="right">10.8</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">$40 trillion</td>
 <td align="right">645</td>
 <td align="right">31.2</td>
 <td align="right">33.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">$80 trillion</td>
 <td align="right">376</td>
 <td align="right">18.2</td>
 <td align="right">18.8</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">Don’t know</td>
 <td align="right">541</td>
 <td align="right">26.2</td>
@@ -2488,6 +2621,7 @@ national debt is a major issue for the United States?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2496,30 +2630,35 @@ national debt is a major issue for the United States?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">1070</td>
 <td align="right">51.7</td>
 <td align="right">52.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">636</td>
 <td align="right">30.8</td>
 <td align="right">31.9</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">112</td>
 <td align="right">5.4</td>
 <td align="right">5.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">52</td>
 <td align="right">2.5</td>
 <td align="right">2.3</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">198</td>
 <td align="right">9.6</td>
@@ -2534,6 +2673,7 @@ deficit?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2542,30 +2682,35 @@ deficit?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">149</td>
 <td align="right">14.4</td>
 <td align="right">14.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">225</td>
 <td align="right">21.7</td>
 <td align="right">22.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">218</td>
 <td align="right">21.0</td>
 <td align="right">21.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">303</td>
 <td align="right">29.2</td>
 <td align="right">29.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">143</td>
 <td align="right">13.8</td>
@@ -2580,6 +2725,7 @@ large corporations as a way to reduce the national deficit?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2588,30 +2734,35 @@ large corporations as a way to reduce the national deficit?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">415</td>
 <td align="right">40.3</td>
 <td align="right">40.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">312</td>
 <td align="right">30.3</td>
 <td align="right">29.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">95</td>
 <td align="right">9.2</td>
 <td align="right">9.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">91</td>
 <td align="right">8.8</td>
 <td align="right">10.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">117</td>
 <td align="right">11.4</td>
@@ -2626,6 +2777,7 @@ receive spending cuts as a way to lower the national deficit?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2634,30 +2786,35 @@ receive spending cuts as a way to lower the national deficit?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">168</td>
 <td align="right">16.3</td>
 <td align="right">16.2</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">207</td>
 <td align="right">20.1</td>
 <td align="right">21.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">175</td>
 <td align="right">17.0</td>
 <td align="right">17.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">340</td>
 <td align="right">33.0</td>
 <td align="right">31.5</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">141</td>
 <td align="right">13.7</td>
@@ -2672,6 +2829,7 @@ spending cuts as a way to lower the national deficit?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2680,30 +2838,35 @@ spending cuts as a way to lower the national deficit?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">147</td>
 <td align="right">14.2</td>
 <td align="right">14.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">171</td>
 <td align="right">16.5</td>
 <td align="right">16.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">136</td>
 <td align="right">13.1</td>
 <td align="right">13.4</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">474</td>
 <td align="right">45.7</td>
 <td align="right">46.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">109</td>
 <td align="right">10.5</td>
@@ -2717,6 +2880,7 @@ tariff on imported goods to put American interests first?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2725,30 +2889,35 @@ tariff on imported goods to put American interests first?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly support</td>
 <td align="right">204</td>
 <td align="right">19.8</td>
 <td align="right">21.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat support</td>
 <td align="right">275</td>
 <td align="right">26.8</td>
 <td align="right">26.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat oppose</td>
 <td align="right">142</td>
 <td align="right">13.8</td>
 <td align="right">15.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly oppose</td>
 <td align="right">260</td>
 <td align="right">25.3</td>
 <td align="right">24.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">147</td>
 <td align="right">14.3</td>
@@ -2762,6 +2931,7 @@ tariff on imported goods to protect American workers?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2770,30 +2940,35 @@ tariff on imported goods to protect American workers?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly support</td>
 <td align="right">205</td>
 <td align="right">19.7</td>
 <td align="right">19.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat support</td>
 <td align="right">290</td>
 <td align="right">27.9</td>
 <td align="right">30.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat oppose</td>
 <td align="right">158</td>
 <td align="right">15.2</td>
 <td align="right">16.1</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly oppose</td>
 <td align="right">243</td>
 <td align="right">23.4</td>
 <td align="right">22.5</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">144</td>
 <td align="right">13.8</td>
@@ -2807,13 +2982,15 @@ it?</p>
 <p>Asked of 1,034 respondents.</p>
 <table>
 <colgroup>
-<col width="62%" />
+<col width="6%" />
+<col width="58%" />
 <col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2822,24 +2999,28 @@ it?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Companies and consumers in the other countries</td>
 <td align="right">130</td>
 <td align="right">12.6</td>
 <td align="right">12.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">American companies and consumers</td>
 <td align="right">452</td>
 <td align="right">43.7</td>
 <td align="right">44.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Both about equally</td>
 <td align="right">335</td>
 <td align="right">32.4</td>
 <td align="right">31.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">117</td>
 <td align="right">11.3</td>
@@ -2854,13 +3035,15 @@ it?</p>
 <p>Asked of 1,034 respondents.</p>
 <table>
 <colgroup>
-<col width="62%" />
+<col width="6%" />
+<col width="58%" />
 <col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2869,24 +3052,28 @@ it?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Companies and consumers in the other countries</td>
 <td align="right">134</td>
 <td align="right">13.0</td>
 <td align="right">13.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">American companies and consumers</td>
 <td align="right">435</td>
 <td align="right">42.1</td>
 <td align="right">42.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Both about equally</td>
 <td align="right">321</td>
 <td align="right">31.0</td>
 <td align="right">32.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">144</td>
 <td align="right">13.9</td>
@@ -2900,15 +3087,17 @@ it?</p>
 <p><strong>VAN18.</strong> Do you think that a four year degree is
 valuable in today’s society?</p>
 <p>Asked of 2,068 respondents.</p>
-<table style="width:100%;">
+<table>
 <colgroup>
-<col width="63%" />
-<col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="6%" />
+<col width="59%" />
+<col width="4%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2917,24 +3106,28 @@ valuable in today’s society?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes it is valuable, and it’s worth the cost</td>
 <td align="right">651</td>
 <td align="right">31.5</td>
 <td align="right">32.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes it is valuable, but it’s not worth the cost</td>
 <td align="right">825</td>
 <td align="right">39.9</td>
 <td align="right">39.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">182</td>
 <td align="right">8.8</td>
 <td align="right">7.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No it is not valuable, it’s not worth the cost</td>
 <td align="right">410</td>
 <td align="right">19.8</td>
@@ -2947,13 +3140,15 @@ what was the main reason?</p>
 <p>Asked of 994 respondents.</p>
 <table>
 <colgroup>
-<col width="65%" />
+<col width="5%" />
+<col width="61%" />
 <col width="4%" />
-<col width="16%" />
-<col width="13%" />
+<col width="15%" />
+<col width="12%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -2962,36 +3157,42 @@ what was the main reason?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Cost</td>
 <td align="right">329</td>
 <td align="right">33.1</td>
 <td align="right">30.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Didn’t feel necessary</td>
 <td align="right">202</td>
 <td align="right">20.3</td>
 <td align="right">22.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Work or family obligations</td>
 <td align="right">261</td>
 <td align="right">26.3</td>
 <td align="right">25.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not admitted</td>
 <td align="right">66</td>
 <td align="right">6.6</td>
 <td align="right">6.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Other, please specify</td>
 <td align="right">61</td>
 <td align="right">6.1</td>
 <td align="right">5.6</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">I am currently enrolled in college or plan to
 attend</td>
 <td align="right">75</td>
@@ -3005,13 +3206,15 @@ earning a college degree?</p>
 <p>Asked of 2,068 respondents.</p>
 <table>
 <colgroup>
-<col width="62%" />
+<col width="6%" />
+<col width="58%" />
 <col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3020,48 +3223,56 @@ earning a college degree?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Increasing earning potential</td>
 <td align="right">443</td>
 <td align="right">21.4</td>
 <td align="right">21.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Preparing for a future career</td>
 <td align="right">590</td>
 <td align="right">28.5</td>
 <td align="right">28.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Gaining personal independence</td>
 <td align="right">147</td>
 <td align="right">7.1</td>
 <td align="right">7.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Building personal and professional connections</td>
 <td align="right">194</td>
 <td align="right">9.4</td>
 <td align="right">9.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Developing critical thinking and knowledge</td>
 <td align="right">408</td>
 <td align="right">19.7</td>
 <td align="right">20.4</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">Fun</td>
 <td align="right">74</td>
 <td align="right">3.6</td>
 <td align="right">3.4</td>
 </tr>
 <tr class="odd">
+<td align="left">7</td>
 <td align="left">Other, please specify</td>
 <td align="right">25</td>
 <td align="right">1.2</td>
 <td align="right">1.1</td>
 </tr>
 <tr class="even">
+<td align="left">8</td>
 <td align="left">None of the above</td>
 <td align="right">187</td>
 <td align="right">9.0</td>
@@ -3075,6 +3286,7 @@ a degree from a 4-year university?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3083,36 +3295,42 @@ a degree from a 4-year university?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">$0 (completely free/scholarship)</td>
 <td align="right">284</td>
 <td align="right">13.7</td>
 <td align="right">12.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Under $20,000</td>
 <td align="right">676</td>
 <td align="right">32.7</td>
 <td align="right">33.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Up to $100,000</td>
 <td align="right">518</td>
 <td align="right">25.0</td>
 <td align="right">26.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Up to $200,000</td>
 <td align="right">146</td>
 <td align="right">7.1</td>
 <td align="right">7.3</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">$200,000</td>
 <td align="right">68</td>
 <td align="right">3.3</td>
 <td align="right">3.5</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">376</td>
 <td align="right">18.2</td>
@@ -3125,13 +3343,15 @@ opinion, even if neither is exactly right?</p>
 <p>Asked of 2,068 respondents.</p>
 <table>
 <colgroup>
-<col width="77%" />
 <col width="3%" />
-<col width="10%" />
+<col width="74%" />
+<col width="3%" />
+<col width="9%" />
 <col width="8%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3140,6 +3360,7 @@ opinion, even if neither is exactly right?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">The government should take a larger role in paying for
 higher education.</td>
 <td align="right">1175</td>
@@ -3147,6 +3368,7 @@ higher education.</td>
 <td align="right">53.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Paying for higher education should remain primarily the
 responsibility of individuals and families.</td>
 <td align="right">893</td>
@@ -3158,16 +3380,19 @@ responsibility of individuals and families.</td>
 <p><strong>VAN23a.</strong> Select the three factors you believe
 currently have the greatest influence on college admissions
 decisions.</p>
-<p>Asked of 1,041 respondents. Percent selecting each option.</p>
-<table style="width:100%;">
+<p>Asked of 1,041 respondents. Percent selecting each option (coded 1 if
+selected, 0 if not).</p>
+<table>
 <colgroup>
-<col width="67%" />
+<col width="10%" />
+<col width="60%" />
 <col width="4%" />
-<col width="15%" />
-<col width="12%" />
+<col width="13%" />
+<col width="11%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Variable</th>
 <th align="left">Option</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3176,54 +3401,63 @@ decisions.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">VAN23a_1</td>
 <td align="left">Standardized test scores</td>
 <td align="right">480</td>
 <td align="right">46.1</td>
 <td align="right">49.8</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23a_2</td>
 <td align="left">Application essays</td>
 <td align="right">283</td>
 <td align="right">27.2</td>
 <td align="right">28.4</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23a_3</td>
 <td align="left">Letters of recommendation</td>
 <td align="right">288</td>
 <td align="right">27.7</td>
 <td align="right">26.2</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23a_4</td>
 <td align="left">Race/Ethnicity</td>
 <td align="right">249</td>
 <td align="right">23.9</td>
 <td align="right">22.4</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23a_5</td>
 <td align="left">Household income</td>
 <td align="right">393</td>
 <td align="right">37.8</td>
 <td align="right">37.1</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23a_6</td>
 <td align="left">High School GPA</td>
 <td align="right">563</td>
 <td align="right">54.1</td>
 <td align="right">55.1</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23a_7</td>
 <td align="left">Extracurricular activities</td>
 <td align="right">221</td>
 <td align="right">21.2</td>
 <td align="right">21.8</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23a_8</td>
 <td align="left">Legacy (A family member attended the college)</td>
 <td align="right">232</td>
 <td align="right">22.3</td>
 <td align="right">21.0</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23a_9</td>
 <td align="left">First-generation (Neither parent graduated from
 college)</td>
 <td align="right">158</td>
@@ -3231,12 +3465,14 @@ college)</td>
 <td align="right">14.2</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23a_10</td>
 <td align="left">Other, please specify</td>
 <td align="right">7</td>
 <td align="right">0.7</td>
 <td align="right">0.4</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23a_11</td>
 <td align="left">None of the above</td>
 <td align="right">83</td>
 <td align="right">8.0</td>
@@ -3246,16 +3482,19 @@ college)</td>
 </table>
 <p><strong>VAN23b.</strong> Select the three factors you believe should
 have the greatest influence on college admissions decisions.</p>
-<p>Asked of 1,027 respondents. Percent selecting each option.</p>
-<table style="width:100%;">
+<p>Asked of 1,027 respondents. Percent selecting each option (coded 1 if
+selected, 0 if not).</p>
+<table>
 <colgroup>
-<col width="67%" />
+<col width="10%" />
+<col width="60%" />
 <col width="4%" />
-<col width="15%" />
-<col width="12%" />
+<col width="13%" />
+<col width="11%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Variable</th>
 <th align="left">Option</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3264,54 +3503,63 @@ have the greatest influence on college admissions decisions.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">VAN23b_1</td>
 <td align="left">Standardized test scores</td>
 <td align="right">548</td>
 <td align="right">53.4</td>
 <td align="right">55.4</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23b_2</td>
 <td align="left">Application essays</td>
 <td align="right">362</td>
 <td align="right">35.2</td>
 <td align="right">35.5</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23b_3</td>
 <td align="left">Letters of recommendation</td>
 <td align="right">326</td>
 <td align="right">31.7</td>
 <td align="right">32.3</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23b_4</td>
 <td align="left">Race/Ethnicity</td>
 <td align="right">111</td>
 <td align="right">10.8</td>
 <td align="right">10.5</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23b_5</td>
 <td align="left">Household income</td>
 <td align="right">281</td>
 <td align="right">27.4</td>
 <td align="right">25.9</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23b_6</td>
 <td align="left">High School GPA</td>
 <td align="right">707</td>
 <td align="right">68.8</td>
 <td align="right">71.7</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23b_7</td>
 <td align="left">Extracurricular activities</td>
 <td align="right">244</td>
 <td align="right">23.8</td>
 <td align="right">23.9</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23b_8</td>
 <td align="left">Legacy (A family member attended the college)</td>
 <td align="right">70</td>
 <td align="right">6.8</td>
 <td align="right">5.6</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23b_9</td>
 <td align="left">First-generation (Neither parent graduated from
 college)</td>
 <td align="right">120</td>
@@ -3319,12 +3567,14 @@ college)</td>
 <td align="right">11.9</td>
 </tr>
 <tr class="even">
+<td align="left">VAN23b_10</td>
 <td align="left">Other, please specify</td>
 <td align="right">12</td>
 <td align="right">1.2</td>
 <td align="right">1.1</td>
 </tr>
 <tr class="odd">
+<td align="left">VAN23b_11</td>
 <td align="left">None of the above</td>
 <td align="right">100</td>
 <td align="right">9.7</td>
@@ -3338,6 +3588,7 @@ prestigious university?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3346,12 +3597,14 @@ prestigious university?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Applicant A</td>
 <td align="right">1005</td>
 <td align="right">48.6</td>
 <td align="right">48.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Applicant B</td>
 <td align="right">1063</td>
 <td align="right">51.4</td>
@@ -3364,6 +3617,7 @@ background). Asked of 1,044 respondents.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3372,12 +3626,14 @@ background). Asked of 1,044 respondents.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Applicant A</td>
 <td align="right">521</td>
 <td align="right">49.9</td>
 <td align="right">49.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Applicant B</td>
 <td align="right">523</td>
 <td align="right">50.1</td>
@@ -3390,6 +3646,7 @@ background). Asked of 1,024 respondents.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3398,12 +3655,14 @@ background). Asked of 1,024 respondents.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Applicant A</td>
 <td align="right">484</td>
 <td align="right">47.3</td>
 <td align="right">47.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Applicant B</td>
 <td align="right">540</td>
 <td align="right">52.7</td>
@@ -3420,6 +3679,7 @@ in Washington to do what is right?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3428,24 +3688,28 @@ in Washington to do what is right?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">195</td>
 <td align="right">9.4</td>
 <td align="right">9.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">608</td>
 <td align="right">29.4</td>
 <td align="right">28.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">747</td>
 <td align="right">36.1</td>
 <td align="right">37.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">518</td>
 <td align="right">25.0</td>
@@ -3459,6 +3723,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3467,30 +3732,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">406</td>
 <td align="right">19.6</td>
 <td align="right">20.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">445</td>
 <td align="right">21.5</td>
 <td align="right">22.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">347</td>
 <td align="right">16.8</td>
 <td align="right">17.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">784</td>
 <td align="right">37.9</td>
 <td align="right">36.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">86</td>
 <td align="right">4.2</td>
@@ -3502,6 +3772,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3510,30 +3781,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">252</td>
 <td align="right">12.2</td>
 <td align="right">11.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">560</td>
 <td align="right">27.1</td>
 <td align="right">25.9</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">659</td>
 <td align="right">31.9</td>
 <td align="right">34.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">480</td>
 <td align="right">23.2</td>
 <td align="right">23.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">117</td>
 <td align="right">5.7</td>
@@ -3545,6 +3821,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3553,30 +3830,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">388</td>
 <td align="right">18.8</td>
 <td align="right">19.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">656</td>
 <td align="right">31.7</td>
 <td align="right">31.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">514</td>
 <td align="right">24.9</td>
 <td align="right">24.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">399</td>
 <td align="right">19.3</td>
 <td align="right">19.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">111</td>
 <td align="right">5.4</td>
@@ -3589,6 +3871,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3597,30 +3880,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">345</td>
 <td align="right">16.7</td>
 <td align="right">16.6</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">685</td>
 <td align="right">33.1</td>
 <td align="right">32.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">541</td>
 <td align="right">26.2</td>
 <td align="right">27.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">387</td>
 <td align="right">18.7</td>
 <td align="right">18.5</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">110</td>
 <td align="right">5.3</td>
@@ -3632,6 +3920,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3640,30 +3929,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">763</td>
 <td align="right">36.9</td>
 <td align="right">37.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">709</td>
 <td align="right">34.3</td>
 <td align="right">35.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">304</td>
 <td align="right">14.7</td>
 <td align="right">15.3</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">187</td>
 <td align="right">9.0</td>
 <td align="right">7.9</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">105</td>
 <td align="right">5.1</td>
@@ -3675,6 +3969,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3683,30 +3978,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">548</td>
 <td align="right">26.5</td>
 <td align="right">28.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">798</td>
 <td align="right">38.6</td>
 <td align="right">38.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">372</td>
 <td align="right">18.0</td>
 <td align="right">18.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">261</td>
 <td align="right">12.6</td>
 <td align="right">10.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">89</td>
 <td align="right">4.3</td>
@@ -3718,6 +4018,7 @@ the following to act in the best interest of the public?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3726,30 +4027,35 @@ the following to act in the best interest of the public?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">A great deal</td>
 <td align="right">412</td>
 <td align="right">19.9</td>
 <td align="right">19.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">A fair amount</td>
 <td align="right">760</td>
 <td align="right">36.8</td>
 <td align="right">36.3</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Not too much</td>
 <td align="right">456</td>
 <td align="right">22.1</td>
 <td align="right">23.4</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Not at all</td>
 <td align="right">323</td>
 <td align="right">15.6</td>
 <td align="right">15.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">117</td>
 <td align="right">5.7</td>
@@ -3762,13 +4068,15 @@ which statement comes closest to your view?</p>
 <p>Asked of 2,068 respondents.</p>
 <table>
 <colgroup>
-<col width="81%" />
+<col width="3%" />
+<col width="78%" />
 <col width="2%" />
 <col width="8%" />
 <col width="7%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3777,12 +4085,14 @@ which statement comes closest to your view?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">This situation does not seem realistic to me.</td>
 <td align="right">391</td>
 <td align="right">18.9</td>
 <td align="right">18.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">This situation seems realistic because Congress
 sometimes goes against what most Americans want.</td>
 <td align="right">677</td>
@@ -3790,6 +4100,7 @@ sometimes goes against what most Americans want.</td>
 <td align="right">33.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">This situation seems realistic because the party in
 power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">482</td>
@@ -3797,6 +4108,7 @@ power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">23.3</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">This situation seems realistic for both of these
 reasons.</td>
 <td align="right">518</td>
@@ -3809,13 +4121,15 @@ reasons.</td>
 respondents.</p>
 <table>
 <colgroup>
-<col width="81%" />
+<col width="3%" />
+<col width="78%" />
 <col width="2%" />
 <col width="8%" />
 <col width="7%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3824,12 +4138,14 @@ respondents.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">This situation does not seem realistic to me.</td>
 <td align="right">128</td>
 <td align="right">18.7</td>
 <td align="right">18.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">This situation seems realistic because Congress
 sometimes goes against what most Americans want.</td>
 <td align="right">229</td>
@@ -3837,6 +4153,7 @@ sometimes goes against what most Americans want.</td>
 <td align="right">35.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">This situation seems realistic because the party in
 power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">175</td>
@@ -3844,6 +4161,7 @@ power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">24.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">This situation seems realistic for both of these
 reasons.</td>
 <td align="right">153</td>
@@ -3856,13 +4174,15 @@ reasons.</td>
 694 respondents.</p>
 <table>
 <colgroup>
-<col width="81%" />
+<col width="3%" />
+<col width="78%" />
 <col width="2%" />
 <col width="8%" />
 <col width="7%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3871,12 +4191,14 @@ reasons.</td>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">This situation does not seem realistic to me.</td>
 <td align="right">135</td>
 <td align="right">19.5</td>
 <td align="right">19.3</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">This situation seems realistic because Congress
 sometimes goes against what most Americans want.</td>
 <td align="right">224</td>
@@ -3884,6 +4206,7 @@ sometimes goes against what most Americans want.</td>
 <td align="right">33.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">This situation seems realistic because the party in
 power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">161</td>
@@ -3891,6 +4214,7 @@ power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">22.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">This situation seems realistic for both of these
 reasons.</td>
 <td align="right">174</td>
@@ -3903,13 +4227,15 @@ reasons.</td>
 respondents.</p>
 <table>
 <colgroup>
-<col width="81%" />
+<col width="3%" />
+<col width="78%" />
 <col width="2%" />
 <col width="8%" />
 <col width="7%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3918,12 +4244,14 @@ respondents.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">This situation does not seem realistic to me.</td>
 <td align="right">128</td>
 <td align="right">18.6</td>
 <td align="right">18.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">This situation seems realistic because Congress
 sometimes goes against what most Americans want.</td>
 <td align="right">224</td>
@@ -3931,6 +4259,7 @@ sometimes goes against what most Americans want.</td>
 <td align="right">31.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">This situation seems realistic because the party in
 power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">146</td>
@@ -3938,6 +4267,7 @@ power sometimes pushes policies too far in its preferred direction.</td>
 <td align="right">22.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">This situation seems realistic for both of these
 reasons.</td>
 <td align="right">191</td>
@@ -3953,6 +4283,7 @@ them?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -3961,36 +4292,42 @@ them?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Always</td>
 <td align="right">116</td>
 <td align="right">5.6</td>
 <td align="right">5.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Most of the time</td>
 <td align="right">294</td>
 <td align="right">14.2</td>
 <td align="right">15.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">About half the time</td>
 <td align="right">465</td>
 <td align="right">22.5</td>
 <td align="right">21.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Sometimes</td>
 <td align="right">702</td>
 <td align="right">33.9</td>
 <td align="right">33.8</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Rarely</td>
 <td align="right">367</td>
 <td align="right">17.7</td>
 <td align="right">18.5</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">Never</td>
 <td align="right">124</td>
 <td align="right">6.0</td>
@@ -4004,6 +4341,7 @@ justices make decisions independently of public pressure?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4012,30 +4350,35 @@ justices make decisions independently of public pressure?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Extremely confident</td>
 <td align="right">181</td>
 <td align="right">8.8</td>
 <td align="right">8.4</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Very confident</td>
 <td align="right">346</td>
 <td align="right">16.7</td>
 <td align="right">16.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Moderately confident</td>
 <td align="right">690</td>
 <td align="right">33.4</td>
 <td align="right">34.6</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Slightly confident</td>
 <td align="right">386</td>
 <td align="right">18.7</td>
 <td align="right">19.4</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Not at all confident</td>
 <td align="right">465</td>
 <td align="right">22.5</td>
@@ -4050,6 +4393,7 @@ leadership in Congress.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4058,30 +4402,35 @@ leadership in Congress.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">373</td>
 <td align="right">36.2</td>
 <td align="right">35.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">355</td>
 <td align="right">34.4</td>
 <td align="right">34.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">89</td>
 <td align="right">8.6</td>
 <td align="right">9.1</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">44</td>
 <td align="right">4.3</td>
 <td align="right">4.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">170</td>
 <td align="right">16.5</td>
@@ -4096,6 +4445,7 @@ of my party’s leadership in Congress.</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4104,30 +4454,35 @@ of my party’s leadership in Congress.</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly agree</td>
 <td align="right">297</td>
 <td align="right">28.6</td>
 <td align="right">28.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat agree</td>
 <td align="right">398</td>
 <td align="right">38.4</td>
 <td align="right">37.9</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat disagree</td>
 <td align="right">114</td>
 <td align="right">11.0</td>
 <td align="right">11.1</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly disagree</td>
 <td align="right">57</td>
 <td align="right">5.5</td>
 <td align="right">6.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">171</td>
 <td align="right">16.5</td>
@@ -4141,13 +4496,15 @@ political violence, or not?</p>
 <p><em>VAN31_1: Attending a protest or rally</em></p>
 <table>
 <colgroup>
-<col width="62%" />
+<col width="6%" />
+<col width="58%" />
 <col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4156,30 +4513,35 @@ political violence, or not?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">262</td>
 <td align="right">12.7</td>
 <td align="right">13.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">273</td>
 <td align="right">13.2</td>
 <td align="right">12.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">468</td>
 <td align="right">22.6</td>
 <td align="right">22.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">898</td>
 <td align="right">43.4</td>
 <td align="right">44.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">167</td>
 <td align="right">8.1</td>
@@ -4191,13 +4553,15 @@ political violence, or not?</p>
 protest</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4206,30 +4570,35 @@ protest</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1016</td>
 <td align="right">49.1</td>
 <td align="right">49.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">535</td>
 <td align="right">25.9</td>
 <td align="right">26.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">241</td>
 <td align="right">11.7</td>
 <td align="right">11.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">126</td>
 <td align="right">6.1</td>
 <td align="right">5.9</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">150</td>
 <td align="right">7.3</td>
@@ -4241,13 +4610,15 @@ protest</em></p>
 protest</em></p>
 <table>
 <colgroup>
-<col width="62%" />
+<col width="6%" />
+<col width="58%" />
 <col width="5%" />
-<col width="17%" />
-<col width="14%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4256,30 +4627,35 @@ protest</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">613</td>
 <td align="right">29.6</td>
 <td align="right">29.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">551</td>
 <td align="right">26.6</td>
 <td align="right">28.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">471</td>
 <td align="right">22.8</td>
 <td align="right">22.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">253</td>
 <td align="right">12.2</td>
 <td align="right">11.7</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">180</td>
 <td align="right">8.7</td>
@@ -4291,13 +4667,15 @@ protest</em></p>
 protest</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4306,30 +4684,35 @@ protest</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1073</td>
 <td align="right">51.9</td>
 <td align="right">54.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">469</td>
 <td align="right">22.7</td>
 <td align="right">22.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">245</td>
 <td align="right">11.8</td>
 <td align="right">10.4</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">113</td>
 <td align="right">5.5</td>
 <td align="right">5.5</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">168</td>
 <td align="right">8.1</td>
@@ -4341,13 +4724,15 @@ protest</em></p>
 election worker</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4356,30 +4741,35 @@ election worker</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1425</td>
 <td align="right">68.9</td>
 <td align="right">70.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">306</td>
 <td align="right">14.8</td>
 <td align="right">14.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">114</td>
 <td align="right">5.5</td>
 <td align="right">5.2</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">77</td>
 <td align="right">3.7</td>
 <td align="right">3.4</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">146</td>
 <td align="right">7.1</td>
@@ -4391,13 +4781,15 @@ election worker</em></p>
 building</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4406,30 +4798,35 @@ building</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1024</td>
 <td align="right">49.5</td>
 <td align="right">48.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">527</td>
 <td align="right">25.5</td>
 <td align="right">26.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">238</td>
 <td align="right">11.5</td>
 <td align="right">11.8</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">117</td>
 <td align="right">5.7</td>
 <td align="right">5.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">162</td>
 <td align="right">7.8</td>
@@ -4441,13 +4838,15 @@ building</em></p>
 candidate</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4456,30 +4855,35 @@ candidate</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1401</td>
 <td align="right">67.7</td>
 <td align="right">69.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">318</td>
 <td align="right">15.4</td>
 <td align="right">15.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">123</td>
 <td align="right">5.9</td>
 <td align="right">5.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">83</td>
 <td align="right">4.0</td>
 <td align="right">3.6</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">143</td>
 <td align="right">6.9</td>
@@ -4491,13 +4895,15 @@ candidate</em></p>
 commentator</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4506,30 +4912,35 @@ commentator</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1348</td>
 <td align="right">65.2</td>
 <td align="right">65.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">363</td>
 <td align="right">17.6</td>
 <td align="right">18.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">141</td>
 <td align="right">6.8</td>
 <td align="right">6.0</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">75</td>
 <td align="right">3.6</td>
 <td align="right">3.3</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">141</td>
 <td align="right">6.8</td>
@@ -4541,13 +4952,15 @@ commentator</em></p>
 views or party</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4556,30 +4969,35 @@ views or party</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1312</td>
 <td align="right">63.4</td>
 <td align="right">64.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">408</td>
 <td align="right">19.7</td>
 <td align="right">19.3</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">139</td>
 <td align="right">6.7</td>
 <td align="right">6.7</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">80</td>
 <td align="right">3.9</td>
 <td align="right">3.4</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">129</td>
 <td align="right">6.2</td>
@@ -4590,13 +5008,15 @@ views or party</em></p>
 <p><em>VAN31_10: Taking up arms against the government</em></p>
 <table>
 <colgroup>
-<col width="61%" />
 <col width="6%" />
-<col width="17%" />
-<col width="14%" />
+<col width="57%" />
+<col width="6%" />
+<col width="16%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4605,30 +5025,35 @@ views or party</em></p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Yes, this is definitely political violence</td>
 <td align="right">1078</td>
 <td align="right">52.1</td>
 <td align="right">51.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Yes, this is probably political violence</td>
 <td align="right">457</td>
 <td align="right">22.1</td>
 <td align="right">23.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">No, this is probably not political violence</td>
 <td align="right">214</td>
 <td align="right">10.3</td>
 <td align="right">9.8</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">No, this is definitely not political violence</td>
 <td align="right">138</td>
 <td align="right">6.7</td>
 <td align="right">7.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">181</td>
 <td align="right">8.8</td>
@@ -4644,6 +5069,7 @@ peaceful methods haven’t been effective?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4652,30 +5078,35 @@ peaceful methods haven’t been effective?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Strongly disbelieve</td>
 <td align="right">614</td>
 <td align="right">29.7</td>
 <td align="right">29.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Somewhat disbelieve</td>
 <td align="right">320</td>
 <td align="right">15.5</td>
 <td align="right">15.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Somewhat believe</td>
 <td align="right">504</td>
 <td align="right">24.4</td>
 <td align="right">25.1</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Strongly believe</td>
 <td align="right">275</td>
 <td align="right">13.3</td>
 <td align="right">13.2</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Don’t know / No opinion</td>
 <td align="right">355</td>
 <td align="right">17.2</td>
@@ -4691,6 +5122,7 @@ peaceful methods haven’t been effective?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4699,18 +5131,21 @@ peaceful methods haven’t been effective?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">PID: Dem (no lean)</td>
 <td align="right">865</td>
 <td align="right">41.8</td>
 <td align="right">39.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">PID: Ind (no lean)</td>
 <td align="right">511</td>
 <td align="right">24.7</td>
 <td align="right">23.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">PID: Rep (no lean)</td>
 <td align="right">692</td>
 <td align="right">33.5</td>
@@ -4723,6 +5158,7 @@ peaceful methods haven’t been effective?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4731,24 +5167,28 @@ peaceful methods haven’t been effective?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Republican</td>
 <td align="right">692</td>
 <td align="right">33.5</td>
 <td align="right">37.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Democrat</td>
 <td align="right">865</td>
 <td align="right">41.8</td>
 <td align="right">39.1</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Independent</td>
 <td align="right">460</td>
 <td align="right">22.2</td>
 <td align="right">20.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Something else</td>
 <td align="right">51</td>
 <td align="right">2.5</td>
@@ -4761,6 +5201,7 @@ peaceful methods haven’t been effective?</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4769,48 +5210,56 @@ peaceful methods haven’t been effective?</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Very liberal</td>
 <td align="right">242</td>
 <td align="right">11.7</td>
 <td align="right">10.8</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Liberal</td>
 <td align="right">232</td>
 <td align="right">11.2</td>
 <td align="right">11.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Slightly liberal</td>
 <td align="right">114</td>
 <td align="right">5.5</td>
 <td align="right">5.4</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Moderate</td>
 <td align="right">704</td>
 <td align="right">34.0</td>
 <td align="right">32.0</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Slightly conservative</td>
 <td align="right">157</td>
 <td align="right">7.6</td>
 <td align="right">7.2</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">Conservative</td>
 <td align="right">281</td>
 <td align="right">13.6</td>
 <td align="right">15.6</td>
 </tr>
 <tr class="odd">
+<td align="left">7</td>
 <td align="left">Very conservative</td>
 <td align="right">269</td>
 <td align="right">13.0</td>
 <td align="right">15.0</td>
 </tr>
 <tr class="even">
+<td align="left">8</td>
 <td align="left">Don’t Know</td>
 <td align="right">69</td>
 <td align="right">3.3</td>
@@ -4824,6 +5273,7 @@ additional level for non-voters</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4832,24 +5282,28 @@ additional level for non-voters</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">2024 Vote: Kamala Harris</td>
 <td align="right">922</td>
 <td align="right">44.6</td>
 <td align="right">42.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">2024 Vote: Donald Trump</td>
 <td align="right">816</td>
 <td align="right">39.5</td>
 <td align="right">44.2</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">2024 Vote: Other</td>
 <td align="right">51</td>
 <td align="right">2.5</td>
 <td align="right">1.6</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">2024 Vote: Didn’t Vote</td>
 <td align="right">279</td>
 <td align="right">13.5</td>
@@ -4862,6 +5316,7 @@ additional level for non-voters</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4870,12 +5325,14 @@ additional level for non-voters</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Gender: Male</td>
 <td align="right">987</td>
 <td align="right">47.8</td>
 <td align="right">47.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Gender: Female</td>
 <td align="right">1079</td>
 <td align="right">52.2</td>
@@ -4888,6 +5345,7 @@ additional level for non-voters</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4896,24 +5354,28 @@ additional level for non-voters</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Age: 18-29</td>
 <td align="right">276</td>
 <td align="right">13.3</td>
 <td align="right">13.9</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Age: 30-44</td>
 <td align="right">520</td>
 <td align="right">25.1</td>
 <td align="right">26.7</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Age: 45-64</td>
 <td align="right">709</td>
 <td align="right">34.3</td>
 <td align="right">32.6</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Age: 65+</td>
 <td align="right">563</td>
 <td align="right">27.2</td>
@@ -4925,13 +5387,15 @@ additional level for non-voters</p>
 <p>Asked of 2,068 respondents.</p>
 <table>
 <colgroup>
-<col width="57%" />
-<col width="7%" />
-<col width="18%" />
-<col width="15%" />
+<col width="6%" />
+<col width="54%" />
+<col width="6%" />
+<col width="17%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4940,24 +5404,28 @@ additional level for non-voters</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Ethnicity: White (Non-Hispanic)</td>
 <td align="right">1309</td>
 <td align="right">63.3</td>
 <td align="right">69.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Ethnicity: Hispanic</td>
 <td align="right">209</td>
 <td align="right">10.1</td>
 <td align="right">11.6</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Ethnicity: Black (Non-Hispanic)</td>
 <td align="right">430</td>
 <td align="right">20.8</td>
 <td align="right">11.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Ethnicity: Asian + Other (Non-Hispanic)</td>
 <td align="right">120</td>
 <td align="right">5.8</td>
@@ -4971,6 +5439,7 @@ US</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -4979,24 +5448,28 @@ US</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Educ: HS or less</td>
 <td align="right">534</td>
 <td align="right">25.8</td>
 <td align="right">29.1</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Educ: Some College</td>
 <td align="right">691</td>
 <td align="right">33.4</td>
 <td align="right">28.5</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Educ: College Grad</td>
 <td align="right">555</td>
 <td align="right">26.8</td>
 <td align="right">26.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Educ: Postgraduate</td>
 <td align="right">288</td>
 <td align="right">13.9</td>
@@ -5009,6 +5482,7 @@ US</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -5017,18 +5491,21 @@ US</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Income: Under 50k</td>
 <td align="right">984</td>
 <td align="right">47.6</td>
 <td align="right">39.7</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Income: 50k-100k</td>
 <td align="right">688</td>
 <td align="right">33.3</td>
 <td align="right">36.8</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Income: 100k+</td>
 <td align="right">396</td>
 <td align="right">19.1</td>
@@ -5041,6 +5518,7 @@ US</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -5049,24 +5527,28 @@ US</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">4-Region: Northeast</td>
 <td align="right">382</td>
 <td align="right">18.5</td>
 <td align="right">17.2</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">4-Region: Midwest</td>
 <td align="right">446</td>
 <td align="right">21.6</td>
 <td align="right">22.4</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">4-Region: South</td>
 <td align="right">921</td>
 <td align="right">44.5</td>
 <td align="right">37.5</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">4-Region: West</td>
 <td align="right">319</td>
 <td align="right">15.4</td>
@@ -5079,6 +5561,7 @@ US</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -5087,18 +5570,21 @@ US</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Community: Urban</td>
 <td align="right">653</td>
 <td align="right">31.6</td>
 <td align="right">27.0</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Community: Suburban</td>
 <td align="right">958</td>
 <td align="right">46.3</td>
 <td align="right">49.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Community: Rural</td>
 <td align="right">457</td>
 <td align="right">22.1</td>
@@ -5111,6 +5597,7 @@ US</p>
 <table>
 <thead>
 <tr class="header">
+<th align="left">Code</th>
 <th align="left">Answer</th>
 <th align="right">N</th>
 <th align="right">Unweighted %</th>
@@ -5119,36 +5606,42 @@ US</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">1</td>
 <td align="left">Woke Progressives</td>
 <td align="right">264</td>
 <td align="right">12.8</td>
 <td align="right">12.5</td>
 </tr>
 <tr class="even">
+<td align="left">2</td>
 <td align="left">Mainstream Democrat</td>
 <td align="right">468</td>
 <td align="right">22.6</td>
 <td align="right">21.0</td>
 </tr>
 <tr class="odd">
+<td align="left">3</td>
 <td align="left">Blue Dog Democrat</td>
 <td align="right">274</td>
 <td align="right">13.2</td>
 <td align="right">11.9</td>
 </tr>
 <tr class="even">
+<td align="left">4</td>
 <td align="left">Disengaged Center</td>
 <td align="right">276</td>
 <td align="right">13.3</td>
 <td align="right">12.1</td>
 </tr>
 <tr class="odd">
+<td align="left">5</td>
 <td align="left">Mainstream Republican</td>
 <td align="right">507</td>
 <td align="right">24.5</td>
 <td align="right">26.4</td>
 </tr>
 <tr class="even">
+<td align="left">6</td>
 <td align="left">MAGA Republican</td>
 <td align="right">279</td>
 <td align="right">13.5</td>
