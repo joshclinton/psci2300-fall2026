@@ -1551,39 +1551,20 @@ text.</td>
 </tbody>
 </table>
 </div>
-<div id="concepts" class="section level2">
-<h2>Concepts</h2>
-<div id="election-debrief-session-20" class="section level3">
-<h3>Election debrief (Session 20)</h3>
-<ul>
-<li>Checking a forecast against the result: approval to seats, generic
-ballot to seats</li>
-<li>Raw poll versus fixed poll versus the actual vote</li>
-<li>Polling error: how far off, and in which direction</li>
-<li>Critiquing a graph: ordering states versus a scatterplot</li>
-<li>Why would every state look the same?</li>
-<li>What does 2026 tell us about 2028?</li>
-<li>Careful: what did the election “mean”?</li>
-</ul>
-</div>
+<div id="new-ish-concepts" class="section level2">
+<h2>New-ish Concepts</h2>
 <div id="survey-questions-session-21" class="section level3">
 <h3>Survey questions (Session 21)</h3>
 <ul>
-<li>What is a survey question measuring? Same law, two names</li>
+<li>What is a survey question measuring?</li>
 <li>Question types: pick one (single response), select all that apply,
 open versus closed</li>
 <li>A select-all question arrives as one 0/1 column per option</li>
 <li>Response categories: binary or categorical? Odd or even: is there a
 middle? An explicit “don’t know”</li>
 <li>Wording: double-barreled questions, loaded labels</li>
-<li>Asking about detailed policy: do people know the policy? Which
-majority?</li>
-<li>When small errors make big headlines: do non-citizens vote? How many
-Americans support political violence?</li>
-<li>Context: when you ask and what came before; question order</li>
 <li>Survey experiments: what can we randomize? How big a difference can
 we detect?</li>
-<li>Using AI to draft a question</li>
 </ul>
 </div>
 <div id="pre-analysis-plans-and-the-survey-project-ps6-quiz-6-memo" class="section level3">
@@ -1591,19 +1572,13 @@ we detect?</li>
 <ul>
 <li>Pre-analysis plan: what it is and why we write it before we see any
 data</li>
-<li>A hypothesis stated as a comparison: which group will be higher or
-lower on what?</li>
-<li>Dependent variable (Y), independent variable (X), confounders (Z)
-and competing explanations</li>
+<li>A hypothesis stated as a comparison</li>
+<li>Measuring dependent variable (Y), independent variable (X),
+confounders (Z) and competing explanations</li>
 <li>Why a survey question is a good measure of the concept you have in
 mind</li>
 <li>Turning answers into a variable; what to do with “don’t know” and
-skipped answers</li>
-<li>The mean of Y for each group of X; the difference in means</li>
-<li>Using the bootstrap to compute a 95% confidence interval for the
-difference: can we distinguish it from zero?</li>
-<li>Do not judge a difference by whether the two groups’ own confidence
-intervals overlap</li>
+skipped answers - how that matters</li>
 <li><code>lm(Y ~ X)</code> and then
 <code>lm(Y ~ X + Z1 + Z2 + ...)</code>: how does the coefficient on X
 change when you include the confounders?</li>
@@ -1928,7 +1903,7 @@ seats.</td>
 </tbody>
 </table>
 </div>
-<div id="concepts-1" class="section level2">
+<div id="concepts" class="section level2">
 <h2>Concepts</h2>
 <div id="visualization-session-11" class="section level3">
 <h3>Visualization (Session 11)</h3>
@@ -2425,7 +2400,7 @@ and column names.</td>
 </tbody>
 </table>
 </div>
-<div id="concepts-2" class="section level2">
+<div id="concepts-1" class="section level2">
 <h2>Concepts</h2>
 <ul>
 <li>Data wrangling</li>
